@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--site:head-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5ead8">
+<meta property="og:site_name" content="Anasa">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anasa.si/">
+<link rel="canonical" href="https://anasa.si/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23f5ead8'/%3E%3Cg fill='none' stroke='%232874ad' stroke-width='4.6' stroke-linecap='round'%3E%3Cpath d='M8 16q7 -7 14 0t10 0'/%3E%3Cpath d='M8 25q9 -8 18 0t14 0'/%3E%3Cpath d='M8 34q6 -6 12 0t9 0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Figtree for everything; Caprasimo for headlines (brand rule); Inter only
+     supplies Greek letters that Figtree lacks (the Greek examples). -->
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/site.js" defer></script>
+<!--/site:head-->
+<title>Anasa: private voice dictation for iPhone, iPad and Mac</title>
+<meta name="description" content="Anasa turns your voice into clean, finished text in any app. It runs on your iPhone, iPad and Mac. Nothing you say is uploaded, stored or used to train anything.">
+<meta property="og:title" content="Anasa: F*ck the cloud.">
+<meta property="og:description" content="Voice to text that never leaves your device. iPhone, iPad and Mac.">
+</head>
+<body>
+<!--site:header-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <nav class="bar" aria-label="Main">
+      <a class="brand" href="index.html" aria-current="page" aria-label="Anasa home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16q7 -7 14 0t10 0"/><path d="M8 25q9 -8 18 0t14 0"/><path d="M8 34q6 -6 12 0t9 0"/></svg><span>Anasa</span></a>
+      <ul class="links" id="site-menu">
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="invite.html">Invite</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="download.html">Try it free</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open the menu"><svg class="lines" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="menu-label">Menu</span></button>
+    </nav>
+  </div>
+</header>
+<!--/site:header-->
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero-wave" data-wave="hero" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">F<span class="star">*</span>ck the cloud.</h1>
+      <p class="hero-sub">Relationships are private.</p>
+      <p class="lead">Anasa turns your voice into clean, finished text in any app. Every word is heard and written on your own device, and stays there. Nothing you say is uploaded, stored or used to train anything.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="download.html">Start your 7-day free trial</a>
+        <a class="btn btn-ghost" href="how-it-works.html">See how it works</a>
+      </div>
+      <p class="fine">Then from $1.99 a month. Planned prices.</p>
+    </div>
+
+    <figure class="demo listening" id="demo" aria-labelledby="demo-caption">
+      <figcaption id="demo-caption" class="sr-only">Example: what you say, and the text Anasa writes from it, on your device.</figcaption>
+      <div class="demo-top">
+        <span class="app-chip"><i id="appIcon" aria-hidden="true"></i><span id="appName">Messages</span></span>
+        <span class="state" aria-hidden="true"><span class="dot"></span><span id="stateText">Listening</span></span>
+      </div>
+      <div class="voice">
+        <div class="voice-label"><span>You say</span><canvas data-wave="voice" aria-hidden="true"></canvas></div>
+        <p class="said"><span class="ghost" id="ghost" aria-hidden="true"></span><span id="said"></span></p>
+      </div>
+      <div class="out-wrap">
+        <div class="pending" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="out show" id="out">
+          <div class="out-label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16q7 -7 14 0t10 0"/><path d="M8 25q9 -8 18 0t14 0"/><path d="M8 34q6 -6 12 0t9 0"/></svg>Anasa writes</div>
+          <div id="written"></div>
+          <div class="meta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="where">On this iPhone · offline · nothing uploaded</span></div>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <div class="tabs" role="group" aria-label="Examples">
+          <button type="button" aria-pressed="true">Casual</button>
+          <button type="button" aria-pressed="false">To-do</button>
+          <button type="button" aria-pressed="false">Email</button>
+        </div>
+        <button type="button" class="pause" id="pause" aria-label="Pause the example"><svg viewBox="0 0 14 14" aria-hidden="true" id="pauseIcon"><rect x="2" y="1.5" width="3.6" height="11" rx="1"/><rect x="8.4" y="1.5" width="3.6" height="11" rx="1"/></svg></button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- PROOF -->
+<div class="wrap">
+  <div class="proof" role="list" aria-label="Anasa in four lines">
+    <div role="listitem"><b>0 bytes</b><span>of your voice leave your device</span></div>
+    <div role="listitem"><b>1 account</b><span>It holds your plan. Nothing else.</span></div>
+    <div role="listitem"><b>Offline</b><span>Works with no signal at all</span></div>
+    <div role="listitem"><b>3 devices</b><span>iPhone, iPad and Mac, one plan</span></div>
+  </div>
+</div>
+
+<!-- THREE STEPS -->
+<section class="sec" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">How it works</div>
+      <h2 id="how-title">Say it. It writes.</h2>
+      <p class="lead">No new app to type in. Anasa works inside the ones you already use.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <article class="card step reveal">
+        <!--ill:session-switch|A switch turned on, with the wave mark and the small orange dot your phone shows while the microphone is in use--><svg class="ill" viewBox="0 0 200 160" role="img" aria-label="A switch turned on, with the wave mark and the small orange dot your phone shows while the microphone is in use"><path d="M168.45 111.72C159.45 125.13 140.51 140.62 123.06 144.47C105.6 148.31 80.79 142.11 63.73 134.78C46.66 127.45 25.8 114.15 20.66 100.5C15.53 86.85 23.5 66.27 32.92 52.87C42.33 39.47 60.06 23.89 77.16 20.13C94.26 16.37 118.87 22.99 135.53 30.31C152.18 37.63 171.6 50.45 177.09 64.02C182.58 77.59 177.46 98.32 168.45 111.72Z" class="f-ground"/><rect x="34" y="62" width="120" height="58" rx="29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-accent s-ink"/><g transform="translate(46 71) scale(0.83)"><path d="M8 16q7 -7 14 0t10 0" fill="none" stroke-width="4.56" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 25q9 -8 18 0t14 0" fill="none" stroke-width="4.56" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 34q6 -6 12 0t9 0" fill="none" stroke-width="4.56" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/></g><circle cx="125" cy="91" r="22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><circle cx="164" cy="38" r="15" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="s-amber"/><circle cx="164" cy="38" r="7.5" class="f-amber"/><path d="M30 35Q31.4 38.6 35 40Q31.4 41.4 30 45Q28.6 41.4 25 40Q28.6 38.6 30 35Z" class="f-accent"/><path d="M150 134Q151.12 136.88 154 138Q151.12 139.12 150 142Q148.88 139.12 146 138Q148.88 136.88 150 134Z" class="f-amber"/></svg><!--/ill-->
+        <span class="n" aria-hidden="true"></span>
+        <h3>Turn Anasa on</h3>
+        <p>One switch in the app. On iPhone, tap the wave on the Anasa keyboard. On a Mac, hold Right&nbsp;⌘.</p>
+      </article>
+      <article class="card step reveal">
+        <!--ill:voice-to-text|Three loose voice lines settling into neat lines of text on a card--><svg class="ill" viewBox="0 0 200 160" role="img" aria-label="Three loose voice lines settling into neat lines of text on a card"><path d="M171.84 106.14C164.57 120.2 147.67 137.12 130.79 142.32C113.9 147.53 88.44 143.33 70.54 137.39C52.64 131.46 30.21 119.88 23.38 106.71C16.56 93.53 21.91 72.41 29.59 58.34C37.28 44.26 52.96 27.35 69.5 22.25C86.05 17.15 111.37 21.79 128.86 27.75C146.35 33.71 167.28 44.93 174.45 57.99C181.61 71.06 179.12 92.09 171.84 106.14Z" class="f-ground"/><rect x="98" y="38" width="82" height="88" rx="12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><path d="M16 63.09C16.5 63.67 18 65.87 19 66.58C20 67.3 21 67.65 22 67.39C23 67.13 24 66.12 25 65.04C26 63.96 27 62.18 28 60.91C29 59.64 30 58.13 31 57.42C32 56.7 33 56.35 34 56.61C35 56.87 36 57.88 37 58.96C38 60.04 39 61.82 40 63.09C41 64.36 42 65.87 43 66.58C44 67.3 45 67.65 46 67.39C47 67.13 48 66.11 49 65.04C50 63.96 51 62.13 52 60.93C53 59.74 54 58.44 55 57.87C56 57.31 57 57.23 58 57.54C59 57.84 60 58.83 61 59.7C62 60.57 63 61.89 64 62.75C65 63.62 66 64.49 67 64.87C68 65.25 69 65.26 70 65.04C71 64.81 72 64.12 73 63.53C74 62.94 75 62.07 76 61.51C77 60.96 78 60.43 79 60.21C80 59.99 81 60.02 82 60.18C83 60.33 84 60.77 85 61.12C86 61.47 87 61.97 88 62.27C89 62.56 90 62.82 91 62.91C92 63.01 93 62.95 94 62.86C95 62.77 96 62.53 97 62.37C98 62.21 99 62.01 100 61.9C101 61.79 102 61.74 103 61.72C104 61.7 105 61.76 106 61.8C107 61.84 108 61.91 109 61.95C110 61.98 111 62 112 62C113 62.01 114 62 115 62C116 62 117 62 118 62C119 62 120 62 121 62C122 62 123 62 124 62C125 62 126 62 127 62C128 62 129 62 130 62C131 62 132 62 133 62C134 62 135 62 136 62C137 62 138 62 139 62C140 62 141 62 142 62C143 62 144 62 145 62C146 62 147 62 148 62C149 62 150 62 151 62C152 62 153 62 154 62C155 62 156 62 157 62C158 62 159 62 160 62C161 62 162 62 163 62C164 62 165 62 166 62C167 62 168 62 169 62C170 62 171.5 62 172 62" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M16 88.94C16.5 88.5 18 87.58 19 86.27C20 84.96 21 82.73 22 81.1C23 79.46 24 77.46 25 76.45C26 75.45 27 74.85 28 75.06C29 75.27 30 76.42 31 77.73C32 79.04 33 81.27 34 82.9C35 84.54 36 86.54 37 87.55C38 88.55 39 89.15 40 88.94C41 88.73 42 87.58 43 86.27C44 84.96 45 82.73 46 81.1C47 79.46 48 77.43 49 76.45C50 75.48 51 74.95 52 75.23C53 75.52 54 76.9 55 78.15C56 79.41 57 81.41 58 82.75C59 84.09 60 85.53 61 86.21C62 86.88 63 87.05 64 86.8C65 86.54 66 85.56 67 84.67C68 83.79 69 82.4 70 81.49C71 80.58 72 79.64 73 79.21C74 78.78 75 78.72 76 78.91C77 79.1 78 79.77 79 80.33C80 80.9 81 81.76 82 82.31C83 82.85 84 83.37 85 83.6C86 83.83 87 83.81 88 83.68C89 83.56 90 83.16 91 82.85C92 82.55 93 82.11 94 81.86C95 81.6 96 81.4 97 81.32C98 81.24 99 81.3 100 81.37C101 81.44 102 81.63 103 81.74C104 81.85 105 81.97 106 82.03C107 82.09 108 82.1 109 82.1C110 82.1 111 82.04 112 82.03C113 82.01 114 82 115 82C116 82 117 82 118 82C119 82 120 82 121 82C122 82 123 82 124 82C125 82 126 82 127 82C128 82 129 82 130 82C131 82 132 82 133 82C134 82 135 82 136 82C137 82 138 82 139 82C140 82 141 82 142 82C143 82 144 82 145 82C146 82 147 82 148 82C149 82 150 82 151 82C152 82 153 82 154 82C155 82 156 82 157 82C158 82 159.5 82 160 82" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M16 102.19C16.5 101.65 18 99.73 19 98.95C20 98.17 21 97.55 22 97.5C23 97.46 24 97.97 25 98.69C26 99.41 27 100.75 28 101.81C29 102.87 30 104.27 31 105.05C32 105.83 33 106.45 34 106.5C35 106.54 36 106.03 37 105.31C38 104.59 39 103.25 40 102.19C41 101.13 42 99.73 43 98.95C44 98.17 45 97.55 46 97.5C47 97.46 48 97.97 49 98.69C50 99.41 51 100.81 52 101.82C53 102.83 54 104.09 55 104.74C56 105.39 57 105.76 58 105.72C59 105.69 60 105.11 61 104.51C62 103.91 63 102.87 64 102.13C65 101.39 66 100.54 67 100.09C68 99.65 69 99.43 70 99.47C71 99.51 72 99.93 73 100.33C74 100.74 75 101.44 76 101.92C77 102.39 78 102.92 79 103.19C80 103.46 81 103.56 82 103.52C83 103.48 84 103.2 85 102.96C86 102.71 87 102.31 88 102.05C89 101.78 90 101.52 91 101.39C92 101.27 93 101.25 94 101.28C95 101.32 96 101.48 97 101.59C98 101.71 99 101.88 100 101.98C101 102.08 102 102.16 103 102.19C104 102.22 105 102.19 106 102.17C107 102.14 108 102.08 109 102.06C110 102.03 111 102.01 112 102C113 101.99 114 102 115 102C116 102 117 102 118 102C119 102 120 102 121 102C122 102 123 102 124 102C125 102 126 102 127 102C128 102 129 102 130 102C131 102 132 102 133 102C134 102 135 102 136 102C137 102 138 102 139 102C140 102 141 102 142 102C143 102 144.5 102 145 102" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M110 118L140 118" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><circle cx="164" cy="112" r="8" class="f-accent-soft"/><path d="M160 112l3.23 3.23l6.12 -6.63" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M176 23Q177.4 26.6 181 28Q177.4 29.4 176 33Q174.6 29.4 171 28Q174.6 26.6 176 23Z" class="f-amber"/></svg><!--/ill-->
+        <span class="n" aria-hidden="true"></span>
+        <h3>Talk like you talk</h3>
+        <p>Ums, restarts and second thoughts are fine. Say it the way it comes out.</p>
+      </article>
+      <article class="card step reveal">
+        <!--ill:any-app|A phone with the Anasa wave key, surrounded by a message, a note and an email--><svg class="ill" viewBox="0 0 200 160" role="img" aria-label="A phone with the Anasa wave key, surrounded by a message, a note and an email"><path d="M178 82C178.18 97.2 170.91 118.01 157.91 128.03C144.91 138.06 119.4 142.07 100 142.14C80.6 142.21 54.28 138.49 41.54 128.47C28.8 118.45 23.38 97.34 23.56 82C23.74 66.66 29.9 46.22 42.64 36.41C55.38 26.59 80.97 23.03 100 23.1C119.03 23.17 143.81 27.03 156.81 36.84C169.81 46.66 177.82 66.8 178 82Z" class="f-ground"/><path d="M35 40h22a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H44l-9 8v-8a9 9 0 0 1-9-9V49a9 9 0 0 1 9-9Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-sand s-ink"/><path d="M35 50.5L57 50.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><path d="M35 59.5L49 59.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><rect x="136" y="28" width="40" height="28" rx="7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><path d="M137.5 31l18.5 13 18.5-13" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><rect x="140" y="92" width="36" height="40" rx="7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-amber-soft s-ink"/><path d="M147 104L169 104" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><path d="M147 112.5L163 112.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><path d="M147 121L166 121" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><rect x="70" y="22" width="60" height="116" rx="13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><rect x="91" y="29" width="18" height="4.5" rx="2.25" class="f-ink"/><rect x="78" y="36" width="44" height="30" rx="7" class="f-accent-soft"/><path d="M84 45L114 45" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M84 54L106 54" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><rect x="78" y="78" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="89.2" y="78" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="100.4" y="78" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="111.6" y="78" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="78" y="88" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="89.2" y="88" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="100.4" y="88" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="111.6" y="88" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="78" y="98" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="89.2" y="98" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="100.4" y="98" width="8.4" height="6.6" rx="2" class="f-sand"/><rect x="111.6" y="98" width="8.4" height="6.6" rx="2" class="f-sand"/><circle cx="100" cy="120" r="10.5" class="f-accent"/><g transform="translate(91.5 111.5) scale(0.35)"><path d="M8 16q7 -7 14 0t10 0" fill="none" stroke-width="5.36" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 25q9 -8 18 0t14 0" fill="none" stroke-width="5.36" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 34q6 -6 12 0t9 0" fill="none" stroke-width="5.36" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/></g><path d="M60 19Q61.4 22.6 65 24Q61.4 25.4 60 29Q58.6 25.4 55 24Q58.6 22.6 60 19Z" class="f-amber"/><path d="M126 142Q127.12 144.88 130 146Q127.12 147.12 126 150Q124.88 147.12 122 146Q124.88 144.88 126 142Z" class="f-accent"/></svg><!--/ill-->
+        <span class="n" aria-hidden="true"></span>
+        <h3>Clean text lands</h3>
+        <p>Right where you were typing: WhatsApp, Notes, Mail, Slack, anywhere with a text box.</p>
+      </article>
+    </div>
+    <a class="more" href="how-it-works.html">More on how it works</a>
+  </div>
+</section>
+
+<!-- EVERY DAY -->
+<section class="sec" aria-labelledby="use-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Every day</div>
+      <h2 id="use-title">Made for the things you write most.</h2>
+    </div>
+    <div class="grid grid-3 uses">
+      <article class="card use reveal">
+        <div>
+          <h3>Reply in one go</h3>
+          <p>Fillers drop out and the tone stays yours. Nobody can tell you said it.</p>
+          <p class="say"><b>You say</b> “um, running ten, no, fifteen minutes late, sorry”</p>
+        </div>
+        <!--ill:message|A message going out and a reply coming back--><svg class="ill" viewBox="0 0 200 160" role="img" aria-label="A message going out and a reply coming back"><path d="M177.61 88.19C175.88 103.33 166.04 123.46 151.84 132.4C137.65 141.34 111.75 143.31 92.45 141.84C73.14 140.37 47.41 134.58 35.99 123.6C24.57 112.62 21.83 91.19 23.94 75.93C26.05 60.68 34.74 40.84 48.65 32.08C62.56 23.33 88.47 21.81 107.4 23.39C126.32 24.98 150.49 30.78 162.2 41.58C173.9 52.38 179.34 73.05 177.61 88.19Z" class="f-ground"/><path d="M34 30h76a12 12 0 0 1 12 12v24a12 12 0 0 1-12 12H58l-14 12V78H34a12 12 0 0 1-12-12V42a12 12 0 0 1 12-12Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><path d="M36 47L98 47" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><path d="M36 61L76 61" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><path d="M166 74H92a12 12 0 0 0-12 12v24a12 12 0 0 0 12 12h50l14 12v-12h10a12 12 0 0 0 12-12V86a12 12 0 0 0-12-12Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-accent s-ink"/><g transform="translate(90 82) scale(0.62)"><path d="M8 16q7 -7 14 0t10 0" fill="none" stroke-width="5.12" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 25q9 -8 18 0t14 0" fill="none" stroke-width="5.12" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 34q6 -6 12 0t9 0" fill="none" stroke-width="5.12" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/></g><path d="M128 92L166 92" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M128 106L152 106" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M152 28Q153.68 32.32 158 34Q153.68 35.68 152 40Q150.32 35.68 146 34Q150.32 32.32 152 28Z" class="f-amber"/><path d="M40 116Q41.12 118.88 44 120Q41.12 121.12 40 124Q38.88 121.12 36 120Q38.88 118.88 40 116Z" class="f-accent"/></svg><!--/ill-->
+      </article>
+      <article class="card use reveal">
+        <div>
+          <h3>Say the list, get the list</h3>
+          <p>Say them one after another. They arrive as a tidy list.</p>
+          <p class="say"><b>You say</b> “eggs, the dry cleaning, and book the dentist”</p>
+        </div>
+        <!--ill:lists|A clipboard with a ticked checklist--><svg class="ill" viewBox="0 0 200 160" role="img" aria-label="A clipboard with a ticked checklist"><path d="M164.38 117.01C153.73 129.63 132.95 143.55 115.1 145.98C97.25 148.42 73.34 140.28 57.28 131.64C41.22 122.99 22.13 108.11 18.74 94.11C15.34 80.12 25.86 60.27 36.91 47.69C47.96 35.11 67.56 21.01 85.05 18.62C102.53 16.24 126.19 24.79 141.84 33.39C157.49 41.99 175.21 56.29 178.96 70.23C182.72 84.16 175.02 104.38 164.38 117.01Z" class="f-ground"/><rect x="48" y="22" width="96" height="120" rx="13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><rect x="78" y="15" width="36" height="14" rx="7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-sand s-ink"/><rect x="62" y="40" width="16" height="16" rx="5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-accent s-ink"/><path d="M65.5 48l3.23 3.23l6.12 -6.63" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M88 48L134 48" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><rect x="62" y="66" width="16" height="16" rx="5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-accent s-ink"/><path d="M65.5 74l3.23 3.23l6.12 -6.63" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M88 74L124 74" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><rect x="62" y="92" width="16" height="16" rx="5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><path d="M88 100L130 100" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><path d="M88 124L116 124" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><rect x="62" y="116" width="16" height="16" rx="5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><g transform="translate(148 30) scale(0.71)"><path d="M8 16q7 -7 14 0t10 0" fill="none" stroke-width="5.65" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M8 25q9 -8 18 0t14 0" fill="none" stroke-width="5.65" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M8 34q6 -6 12 0t9 0" fill="none" stroke-width="5.65" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/></g><path d="M40 123Q41.4 126.6 45 128Q41.4 129.4 40 133Q38.6 129.4 35 128Q38.6 126.6 40 123Z" class="f-amber"/></svg><!--/ill-->
+      </article>
+      <article class="card use reveal">
+        <div>
+          <h3>Email, sign-off and all</h3>
+          <p>Greeting, paragraphs and your name at the end. Read it once and send.</p>
+          <p class="say"><b>You say</b> “hi Sam, thanks for the draft, notes by Thursday, best, Emma”</p>
+        </div>
+        <!--ill:email|An envelope with a finished letter rising out of it--><svg class="ill" viewBox="0 0 200 160" role="img" aria-label="An envelope with a finished letter rising out of it"><path d="M97.72 143.97C78.61 143.68 52.65 137.29 40.42 126.67C28.2 116.05 23.9 95.66 24.37 80.24C24.85 64.83 30.29 44.02 43.27 34.19C56.25 24.36 82.94 20.67 102.23 21.27C121.52 21.86 147.04 27.35 159.01 37.76C170.98 48.17 174.72 68.6 174.07 83.72C173.42 98.84 167.85 118.41 155.13 128.46C142.4 138.5 116.84 144.27 97.72 143.97Z" class="f-ground"/><rect x="36" y="64" width="128" height="76" rx="12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-sand s-ink"/><rect x="54" y="24" width="92" height="92" rx="9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><g transform="translate(62 30) scale(0.46)"><path d="M8 16q7 -7 14 0t10 0" fill="none" stroke-width="6.11" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M8 25q9 -8 18 0t14 0" fill="none" stroke-width="6.11" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M8 34q6 -6 12 0t9 0" fill="none" stroke-width="6.11" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/></g><path d="M66 62L106 62" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><path d="M66 76L132 76" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><path d="M66 87L124 87" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><path d="M66 98L110 98" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><path d="M36 76l64 38 64-38v52a12 12 0 0 1-12 12H48a12 12 0 0 1-12-12Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-sand s-ink"/><path d="M38 136l46-30M162 136l-46-30" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><circle cx="100" cy="114" r="7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="f-amber s-ink"/><path d="M168 30Q169.68 34.32 174 36Q169.68 37.68 168 42Q166.32 37.68 162 36Q166.32 34.32 168 30Z" class="f-amber"/><path d="M28 44Q29.12 46.88 32 48Q29.12 49.12 28 52Q26.88 49.12 24 48Q26.88 46.88 28 44Z" class="f-accent"/></svg><!--/ill-->
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MUM -->
+<section class="sec statement" aria-labelledby="mum-title">
+  <div class="wrap reveal">
+    <svg class="wave-line" viewBox="0 0 48 16" aria-hidden="true"><path d="M3 8q5 -6 10 0t10 0t10 0t10 0"/></svg>
+    <div class="kicker">What you say to your mum</div>
+    <h2 class="big" id="mum-title">Stays with your mum.</h2>
+    <p class="lead">WhatsApp, iMessage, the note to your doctor. Cloud dictation sends each one to a data centre to be written out. Anasa does it on the phone in your hand, and it stays there.</p>
+  </div>
+</section>
+
+<!-- TEASERS -->
+<section class="sec" aria-label="Privacy and pricing">
+  <div class="wrap grid grid-2">
+    <article class="card teaser reveal">
+      <!--ill:on-device|--><svg class="ill" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><path d="M148.49 130.57C133.62 140.13 108.59 148.54 90.63 146.67C72.68 144.81 52.86 131.41 40.73 119.38C28.6 107.35 15.9 88.65 17.86 74.48C19.82 60.32 37.25 43.83 52.48 34.41C67.72 24.98 91.68 16.11 109.28 17.94C126.87 19.77 146.29 33.49 158.04 45.39C169.8 57.28 181.41 75.11 179.81 89.3C178.22 103.5 163.35 121 148.49 130.57Z" class="f-ground"/><path d="M142.72 60A6.72 6.72 0 0 1 146.56 47.52A10.56 10.56 0 0 1 165.76 44.64A7.68 7.68 0 0 1 177.28 53.28A3.84 3.84 0 0 1 177.28 60Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-sand s-ink"/><path d="M126 84L130 82.2" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-muted"/><path d="M136 79.5L140 77.7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-muted"/><path d="M146 75L150 73.2" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-muted"/><circle cx="141" cy="78" r="9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-amber"/><path d="M135 84L147 72" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" class="s-amber"/><rect x="56" y="20" width="64" height="120" rx="13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><rect x="79" y="27" width="18" height="4.5" rx="2.25" class="f-ink"/><path d="M76 76v-10a12 12 0 0 1 24 0v10" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><rect x="70" y="74" width="36" height="32" rx="8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-accent s-ink"/><g transform="translate(78.5 80) scale(0.4)"><path d="M8 16q7 -7 14 0t10 0" fill="none" stroke-width="5.31" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 25q9 -8 18 0t14 0" fill="none" stroke-width="5.31" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 34q6 -6 12 0t9 0" fill="none" stroke-width="5.31" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/></g><path d="M74 120L102 120" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><path d="M40 35Q41.4 38.6 45 40Q41.4 41.4 40 45Q38.6 41.4 35 40Q38.6 38.6 40 35Z" class="f-amber"/><path d="M160 114Q161.12 116.88 164 118Q161.12 119.12 160 122Q158.88 119.12 156 118Q158.88 116.88 160 114Z" class="f-accent"/></svg><!--/ill-->
+      <span class="tag">Privacy</span>
+      <h2>Local = safe.</h2>
+      <p>Your voice never leaves your device, so there is nothing of yours on a server to leak, hand over or sell. It even works on a plane.</p>
+      <a class="more" href="privacy.html">How Anasa keeps it private</a>
+    </article>
+    <article class="card teaser reveal">
+      <!--ill:free-trial|--><svg class="ill" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><path d="M142.14 134.17C126.15 142.51 100.19 148.89 82.56 145.61C64.92 142.33 46.89 127.43 36.33 114.49C25.78 101.56 15.49 81.94 19.22 68C22.94 54.07 42.36 39.04 58.7 30.87C75.04 22.7 100 15.78 117.28 19C134.55 22.22 152.15 37.41 162.35 50.18C172.56 62.94 181.87 81.6 178.5 95.6C175.13 109.6 158.13 125.84 142.14 134.17Z" class="f-ground"/><rect x="44" y="28" width="112" height="108" rx="14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><path d="M44 56V42a14 14 0 0 1 14-14h84a14 14 0 0 1 14 14v14Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-accent s-ink"/><path d="M72 20L72 36" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><path d="M128 20L128 36" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-ink"/><path d="M91.5 106 105 79H88.9V73.8H111.3V78.1L97.8 106Z" class="f-ink"/><circle cx="62" cy="122" r="3.6" class="f-amber"/><circle cx="74.6" cy="122" r="3.6" class="f-sand-line"/><circle cx="87.2" cy="122" r="3.6" class="f-sand-line"/><circle cx="99.8" cy="122" r="3.6" class="f-sand-line"/><circle cx="112.4" cy="122" r="3.6" class="f-sand-line"/><circle cx="125" cy="122" r="3.6" class="f-sand-line"/><circle cx="137.6" cy="122" r="3.6" class="f-sand-line"/><g transform="translate(87 29) scale(0.54)"><path d="M8 16q7 -7 14 0t10 0" fill="none" stroke-width="5.17" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 25q9 -8 18 0t14 0" fill="none" stroke-width="5.17" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/><path d="M8 34q6 -6 12 0t9 0" fill="none" stroke-width="5.17" stroke-linecap="round" stroke-linejoin="round" class="s-paper-deep"/></g><path d="M36 25Q37.4 28.6 41 30Q37.4 31.4 36 35Q34.6 31.4 31 30Q34.6 28.6 36 25Z" class="f-amber"/></svg><!--/ill-->
+      <span class="tag">Pricing</span>
+      <h2>Seven days free. Then $1.99 a month.</h2>
+      <p>Or $19.99 a year, or $29.99 once. One plan covers your iPhone, iPad and Mac. Planned prices.</p>
+      <a class="more" href="pricing.html">See every plan</a>
+    </article>
+  </div>
+</section>
+
+<!--site:cta-->
+<section class="sec cta-sec" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="close reveal">
+      <canvas data-wave="close" aria-hidden="true"></canvas>
+      <div class="kicker plain">Get Anasa</div>
+      <h2 class="big" id="cta-title">Say it. Keep it.</h2>
+      <p class="lead">Start your 7-day free trial on iPhone, iPad or Mac.</p>
+      <div class="badges"><a class="store" href="download.html#iphone" data-placeholder="app-store" aria-label="Download on the App Store"><svg viewBox="0 0 120 40" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="119" height="39" rx="6.5" fill="#000" stroke="#a6a6a6"/><path transform="translate(8.6 9.4) scale(.172)" fill="#fff" d="M50,31 C56,27 65,24 73,25 C81,26 87,30 91,36 C84,41 80,48 80,57 C80,67 86,75 95,78 C93,86 88,95 82,102 C77,108 72,112 66,111 C60,110 57,107 50,107 C43,107 40,110 34,111 C28,112 23,107 18,100 C9,87 4,72 6,57 C8,42 18,32 30,30 C38,29 44,34 50,31 Z M51,26 C50,16 57,6 69,4 C70,15 63,25 51,26 Z"/><g fill="#fff" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Figtree, Arial, sans-serif"><text x="37.6" y="16.4" font-size="6.6" font-weight="500" textLength="44.2" lengthAdjust="spacingAndGlyphs">Download on the</text><text x="37" y="31" font-size="16.6" font-weight="600" textLength="74.6" lengthAdjust="spacingAndGlyphs">App Store</text></g></svg></a><a class="store" href="download.html#mac" data-placeholder="mac-download" aria-label="Download for Mac"><svg viewBox="0 0 88 40" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="87" height="39" rx="6.5" fill="#000" stroke="#a6a6a6"/><path transform="translate(8.6 9.4) scale(.172)" fill="#fff" d="M50,31 C56,27 65,24 73,25 C81,26 87,30 91,36 C84,41 80,48 80,57 C80,67 86,75 95,78 C93,86 88,95 82,102 C77,108 72,112 66,111 C60,110 57,107 50,107 C43,107 40,110 34,111 C28,112 23,107 18,100 C9,87 4,72 6,57 C8,42 18,32 30,30 C38,29 44,34 50,31 Z M51,26 C50,16 57,6 69,4 C70,15 63,25 51,26 Z"/><g fill="#fff" font-family="-apple-system, 'SF Pro Text', 'Helvetica Neue', Figtree, Arial, sans-serif"><text x="37.6" y="16.4" font-size="6.6" font-weight="500" textLength="37.4" lengthAdjust="spacingAndGlyphs">Download for</text><text x="37" y="31" font-size="16.6" font-weight="600" textLength="37.6" lengthAdjust="spacingAndGlyphs">Mac</text></g></svg></a></div>
+      <p class="soon">Links go live at launch.</p>
+    </div>
+  </div>
+</section>
+<!--/site:cta-->
+
+</main>
+
+<!--site:footer-->
+<footer class="site-foot">
+  <div class="wrap">
+  <div class="foot">
+    <div>
+      <a class="brand" href="index.html" aria-label="Anasa home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16q7 -7 14 0t10 0"/><path d="M8 25q9 -8 18 0t14 0"/><path d="M8 34q6 -6 12 0t9 0"/></svg><span>Anasa</span></a>
+      <p class="meaning">Anasa (ah-NAH-sah). © 2026</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="invite.html">Invite</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="download.html">Download</a></li>
+      </ul>
+    </nav>
+  </div>
+  </div>
+</footer>
+<!--/site:footer-->
+</body>
+</html>
