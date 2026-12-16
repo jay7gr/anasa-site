@@ -45,6 +45,7 @@
 
 /* Text sizes are in rem so the reader's own browser text size applies;
    display headlines keep px minimums so a word never outgrows a phone. */
+[hidden] { display: none !important; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
 body {
@@ -124,12 +125,16 @@ p { margin: 0; }
 .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
 .center .badges, .close .badges { justify-content: center; }
 .store { display: inline-block; line-height: 0; border-radius: 9px; transition: transform .15s ease, filter .15s ease; }
-.store svg { height: 54px; width: auto; display: block; }
+.store img { height: 54px; width: auto; display: block; }
 .store:hover { filter: brightness(1.35); }
 .store:active { transform: translateY(1px); }
 .store:focus-visible { outline-offset: 4px; border-radius: 11px; }
-@media (max-width: 420px) { .store svg { height: 48px; } }
-.soon { margin-top: 12px; font-size: 0.875rem; color: var(--hint); }
+/* Our own Mac button: text only, the App Store badge's height and colours. */
+.store-mac { line-height: 1; height: 54px; width: max-content; align-self: flex-start; justify-self: start; display: inline-flex; flex-direction: column; justify-content: center; padding: 0 20px; border-radius: 9px; background: #000; color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1px #a6a6a6; }
+.store-mac .small { font: 500 0.75rem/1.1 var(--body); }
+.store-mac .big { font: 700 1.4rem/1.1 var(--body); }
+@media (max-width: 420px) { .store img { height: 48px; } .store-mac { height: 48px; padding: 0 16px; } }
+.foot .meaning a { color: var(--ink-2); }
 
 /* Type */
 .kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 0.8125rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 18px; }
@@ -452,3 +457,13 @@ td.us { font-weight: 700; color: var(--ink); background: var(--accent-soft); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Legal pages (privacy policy, terms): long-form reading. */
+.legal .prose { max-width: 70ch; color: var(--ink); }
+.legal h2 { font-size: clamp(26px, 3.2vw, 34px); margin-top: 44px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.legal h2:first-child { margin-top: 8px; }
+.legal h3 { font-size: 1.125rem; margin-top: 26px; scroll-margin-top: calc(var(--header-h) + 16px); }
+.legal p, .legal ul { margin-top: 12px; }
+.legal ul { padding-left: 1.25em; }
+.legal li + li { margin-top: 8px; }
+.legal li, .legal p { overflow-wrap: anywhere; }

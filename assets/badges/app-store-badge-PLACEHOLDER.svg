@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="120" height="40">
+  <!-- PLACEHOLDER, not Apple's badge. Replace before launch: save Apple's
+       official "Download on the App Store" badge (black, en-GB/en-US),
+       unmodified, as site/assets/badges/download-on-the-app-store.svg and
+       run python3 Scripts/design/build-site.py. See site/README.md. -->
+  <rect x="1" y="1" width="118" height="38" rx="7" fill="#fff" stroke="#6c6457" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="60" y="17" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="8" font-weight="700" fill="#201e1d">App Store badge</text>
+  <text x="60" y="29" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="7" fill="#403c34">placeholder</text>
+</svg>

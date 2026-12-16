@@ -178,8 +178,8 @@
     setPaused(paused);
   }
 
-  // How it works: one dictation, four modes. Picking a mode shows the same
-  // words rewritten; nothing plays by itself.
+  // How it works: an example per mode (what was said, what Anása writes).
+  // Picking a mode shows that example; nothing plays by itself.
   const modes = document.getElementById('modes');
   if (modes) {
     const buttons = [...modes.querySelectorAll('.mode-bar button')];
