@@ -62,12 +62,11 @@
     <div class="kicker">Privacy</div>
     <h1 id="page-title">Privacy policy</h1>
     <p class="lead">Local = safe. Anása turns your voice into text on your own iPhone, iPad or Mac. This page says, in plain English, what stays on your device, the few things that go online, and why.</p>
-    <p class="fine">Effective date: 14 December 2026</p>
+    <p class="fine">Effective date: 18 December 2026</p>
     <ul class="jump" aria-label="Sections">
       <li><a href="#short">In short</a></li>
       <li><a href="#device">On your device</a></li>
       <li><a href="#online">What goes online</a></li>
-      <li><a href="#referrals">Referrals</a></li>
       <li><a href="#never">What we never do</a></li>
       <li><a href="#delete">Deleting your data</a></li>
     </ul>
@@ -82,11 +81,11 @@
       <li>Your voice is turned into text on your device, and the clean-up runs there too. We never receive your audio or the text you dictate.</li>
       <li>There is no account. We do not know your name, email address or Apple ID.</li>
       <li>No analytics, no advertising, no tracking, and nothing you say is used to train anything.</li>
-      <li>The apps go online only to download speech models (when you set up, add a language or an optional model, or when a model they need is missing), to check for Mac updates, for App Store purchases (handled by Apple), and, if you use referrals, to send a random code with Apple's signed purchase record. Your device may also download Apple's own on-device speech files from Apple. Each is described below.</li>
+      <li>The apps go online only to download speech models (when you set up, add a language or an optional model, or when a model they need is missing), to check for Mac updates, and for App Store purchases (handled by Apple). Your device may also download Apple's own on-device speech files from Apple. Each is described below.</li>
     </ul>
 
     <h2 id="who">Who we are</h2>
-    <p>Anása (“we”, “us”) makes the Anása app for iPhone and iPad, its keyboard, and the Anása app for Mac. Questions about this policy or your data: <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a>.</p>
+    <p>Anása is made by Jason Iliou (“we”, “us”), who publishes the Anása app for iPhone and iPad, its keyboard, and the Anása app for Mac, and is responsible for your data under this policy. Questions about this policy or your data: <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a>.</p>
 
     <h2 id="device">What stays on your device</h2>
     <p>Everything in this section is stored only on your iPhone, iPad or Mac. We cannot see it.</p>
@@ -119,17 +118,9 @@
     <p>The Mac app downloaded from us checks for updates about once a day, using Sparkle, by reading an update list on github.com and downloading the update it names. It sends no system profile. GitHub sees your IP address.</p>
     <h3>App Store purchases</h3>
     <p>Pro is bought, restored and managed through Apple's App Store with your Apple ID. Apple handles payment; we never receive your name, email address or card. The app asks Apple which purchases your Apple ID owns so it can unlock Pro. Apple's privacy policy applies to the App Store. There are no purchases in the Mac app.</p>
-    <h3 id="referrals">Referrals</h3>
-    <p>Lifetime is offered to members who've brought in a paying friend, so a few referral facts go to our server at api.anasa.si. If you never open Invite a friend and never enter a friend's code, the app sends nothing to it. (Apple still tells the server about refunds; see Refunds below.)</p>
-    <ul>
-      <li><strong>Your code.</strong> The first time you open Invite a friend, or when you buy Pro after entering a friend's code, the app makes a random 8-character member code on your device. It is not linked to your name or email address. Your code and any friend's code you entered are saved in your iCloud Keychain, so they stay the same on your other devices and after a reinstall.</li>
-      <li><strong>Checking your count.</strong> Once you have a code, the app sends it to api.anasa.si to ask how many friends joined Pro: when you open Invite a friend, the plans screen, or come back to the app.</li>
-      <li><strong>When a referred friend buys Pro.</strong> If someone entered a friend's code before buying, their app sends a random code and Apple's signed purchase record to api.anasa.si, nothing else. Exactly three things: the friend's code they entered, their own random code, and the record Apple signs for the purchase. Apple's record includes the app and product, the purchase dates and type, Apple's transaction numbers, a token made from the buyer's code, a device-verification value Apple uses to tie the purchase to the buying device, and on recent iOS versions the store country, price and currency. It does not include a name, email address or Apple ID. The server checks Apple's signature and does not keep the record (see below).</li>
-      <li><strong>What the server keeps.</strong> The inviter's code, a scrambled (SHA-256 hashed) copy of the buyer's code and of Apple's original transaction number, which plan was bought, whether it was refunded, and when. It does not keep the purchase record itself, IP addresses, names, emails or device identifiers. Short-lived rate-limit counters, keyed by the hashed transaction number, are deleted daily.</li>
-      <li><strong>Refunds.</strong> Apple tells the server about every refunded or revoked Anása purchase, so it stops counting. For a purchase with no referral, the server keeps only a hashed transaction number, the plan and the date, so the purchase can never be counted later.</li>
-      <li><strong>Hosting.</strong> The server runs on Cloudflare Workers. Cloudflare handles your IP address to deliver each request and to limit how often requests can be made; we do not store it, and request logging is off.</li>
-    </ul>
-    <p>We use this only to run the referral offer, never for tracking or advertising. In Apple's App Privacy terms, the purchase record (Purchase History) and your random code (User ID) are data linked to you, used for app functionality. We keep the referral records while the offer runs, and delete them on request.</p>
+    <h3 id="referrals">Referrals have ended</h3>
+    <p>Until 17 December 2026, test versions of the iPhone and iPad app had a referral offer that could send a random code to our server at api.anasa.si. It has ended: the apps no longer send anything to that server. If you used it and want any records kept for your code deleted, email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a> with the code.</p>
+
     <h3>When you contact us</h3>
     <p>If you email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a>, we receive your email address and what you send, including a diagnostics file if you attach one. We use it only to answer you.</p>
     <h3>Crash reports from Apple</h3>
@@ -153,19 +144,18 @@
     </ul>
 
     <h2 id="children">Children</h2>
-    <p>Anása is not aimed at children under 13 and we do not knowingly collect information from them. The only information we could hold is the referral and refund records above and any email you send us; if you think a child's are among them, email us and we will delete them.</p>
+    <p>Anása is not aimed at children under 13 and we do not knowingly collect information from them. The only information we could hold is any email you send us (and any records from the ended referral offer); if you think a child's are among them, email us and we will delete them.</p>
 
     <h2 id="delete">Deleting your data, and your rights</h2>
     <ul>
-      <li><strong>On your device:</strong> Clear history (or set Keep history to Off), Reset keyboard learning, remove words, snippets and people one by one, or, on iPhone and iPad, delete the app to remove everything it stored. On the Mac, deleting the app leaves its data behind: clear History first, then empty Shield's always-hide list, then remove the folders ~/Library/Application Support/Anasa, ~/Library/Application Support/FluidAudio, ~/Library/Logs/Anasa and the downloaded models in the Hugging Face cache (~/.cache/huggingface). Your referral code stays in your iCloud Keychain after you delete the app, so a reinstall keeps it.</li>
-      <li><strong>Referral records on our server:</strong> email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a> with your code (shown in Settings, Plan, Invite a friend) and we will delete the records for it.</li>
+      <li><strong>On your device:</strong> Clear history (or set Keep history to Off), Reset keyboard learning, remove words, snippets and people one by one, or, on iPhone and iPad, delete the app to remove everything it stored. On the Mac, deleting the app leaves its data behind: clear History first, then empty Shield's always-hide list, then remove the folders ~/Library/Application Support/Anasa, ~/Library/Application Support/FluidAudio, ~/Library/Logs/Anasa and the downloaded models in the Hugging Face cache (~/.cache/huggingface).</li>
     </ul>
     <p>Depending on where you live, including the EU and the UK, you have the right to ask what data we hold about you, to have it corrected or deleted, and to object to how it is used. Email us to do any of these. You can also complain to your data protection authority.</p>
 
     <h2 id="changes">Changes to this policy</h2>
     <p>If what the apps do with data changes, we will update this page before the change ships and change the effective date at the top. Earlier versions are available on request.</p>
 
-    <p class="fine">Effective date: 14 December 2026. Also see the <a class="text-link" href="terms.html">Terms</a>.</p>
+    <p class="fine">Effective date: 18 December 2026. Also see the <a class="text-link" href="terms.html">Terms</a>.</p>
   </div>
 </section>
 
@@ -177,7 +167,8 @@
   <div class="foot">
     <div>
       <a class="brand" href="index.html" aria-label="Anása home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16q7 -7 14 0t10 0"/><path d="M8 25q9 -8 18 0t14 0"/><path d="M8 34q6 -6 12 0t9 0"/></svg><span>Anása</span></a>
-      <p class="meaning">Anása (ah-NAH-sah). © 2026</p>
+      <p class="meaning">Anása (ah-NAH-sah), “breath” in Greek.</p>
+      <p class="meaning">© 2026 Jason Iliou</p>
       <p class="meaning"><a href="mailto:support@anasa.si">support@anasa.si</a></p>
     </div>
     <nav aria-label="Footer">

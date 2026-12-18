@@ -63,42 +63,46 @@
 <section class="hero" aria-labelledby="hero-title">
   <canvas class="hero-wave" data-wave="hero" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <h1 id="hero-title">F<span class="star">*</span>ck the cloud.</h1>
       <p class="hero-sub">Relationships are private.</p>
+    </div>
+    <h2 class="punch" id="mum"><span style="--i:0">What you say</span> <span style="--i:1">to your mum</span> <span class="hl" style="--i:2">stays with</span> <span class="hl" style="--i:3">your mum.</span></h2>
+    <div class="hero-more">
       <p class="lead">Anása turns your voice into clean, finished text in any app. Every word is heard and written on your own device, and stays there. Nothing you say is uploaded, kept by us or used to train anything.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="download.html">Get it free</a>
         <a class="btn btn-ghost" href="how-it-works.html">See how it works</a>
       </div>
-      <p class="fine">Free for 2,500 words a week on iPhone and iPad. No weekly limit on the Mac. Pro is unlimited from $4.99 a month.</p>
+      <p class="fine">Free on the Mac. Free for 2,500 words a week on iPhone and iPad, then unlimited for a one-off <span data-price>$14.99</span>.</p>
     </div>
 
-    <figure class="demo listening" id="demo" aria-labelledby="demo-caption">
-      <figcaption id="demo-caption" class="sr-only">Example: what you say, and the text Anása writes from it, on your device.</figcaption>
+    <figure class="demo chat" id="demo" aria-labelledby="demo-caption">
+      <figcaption id="demo-caption" class="sr-only">A short animation: texting Mum with your voice. What you say, the text Anása writes from it on your device, and her reply. Then a to-do list and an email.</figcaption>
       <div class="demo-top">
-        <span class="app-chip"><i id="appIcon" aria-hidden="true"></i><span id="appName">Messages</span></span>
-        <span class="state" aria-hidden="true"><span class="dot"></span><span id="stateText">Listening</span></span>
+        <span class="app-chip"><i id="appIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span id="appName">Messages</span></span>
+        <span class="state" aria-hidden="true"><span class="dot"></span><span id="stateText">Sent</span></span>
       </div>
       <div class="voice">
         <div class="voice-label"><span>You say</span><canvas data-wave="voice" aria-hidden="true"></canvas></div>
-        <p class="said"><span class="ghost" id="ghost" aria-hidden="true"></span><span id="said"></span></p>
+        <p class="said"><span class="ghost" id="ghost" aria-hidden="true"></span><span id="said"><s>um</s> Mum, are you sitting down<s>, okay</s>, we’re having a baby, due in June, <s>don’t tell Dad yet, no, actually,</s> <span class="fix">you can tell Dad</span></span></p>
       </div>
       <div class="out-wrap">
         <div class="pending" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="out show" id="out">
-          <div class="out-label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16q7 -7 14 0t10 0"/><path d="M8 25q9 -8 18 0t14 0"/><path d="M8 34q6 -6 12 0t9 0"/></svg>Anása writes</div>
-          <div id="written"></div>
+          <div class="out-label"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16q7 -7 14 0t10 0"/><path d="M8 25q9 -8 18 0t14 0"/><path d="M8 34q6 -6 12 0t9 0"/></svg><span id="outLabel">Anása writes, in your thread with Mum</span></div>
+          <div id="written"><div class="on"><div class="thread" data-step="3"><p class="bubble in">So? What did they say at the scan, love?</p><p class="bubble me">Mum, are you sitting down? We’re having a baby, due in June. You can tell Dad.</p><p class="receipt">Delivered</p><div class="reply"><p class="bubble in typing" aria-hidden="true"><span></span><span></span><span></span></p><p class="bubble in said-back">Oh, darling. I’m crying. Calling you now.</p></div></div></div></div>
           <div class="meta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="where">On this iPhone · offline · nothing uploaded</span></div>
         </div>
       </div>
+      <div class="demo-progress" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
       <div class="demo-bar">
         <div class="tabs" role="group" aria-label="Examples">
-          <button type="button" aria-pressed="true">Casual</button>
+          <button type="button" aria-pressed="true">Mum</button>
           <button type="button" aria-pressed="false">To-do</button>
           <button type="button" aria-pressed="false">Email</button>
         </div>
-        <button type="button" class="pause" id="pause" aria-label="Pause the example"><svg viewBox="0 0 14 14" aria-hidden="true" id="pauseIcon"><rect x="2" y="1.5" width="3.6" height="11" rx="1"/><rect x="8.4" y="1.5" width="3.6" height="11" rx="1"/></svg></button>
+        <button type="button" class="pause" id="pause" aria-label="Play the example"><svg viewBox="0 0 14 14" aria-hidden="true" id="pauseIcon"><path d="M3 1.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L4.2 1.1A.8.8 0 0 0 3 1.8z"/></svg></button>
       </div>
     </figure>
   </div>
@@ -182,16 +186,6 @@
   </div>
 </section>
 
-<!-- MUM -->
-<section class="sec statement" aria-labelledby="mum-title">
-  <div class="wrap reveal">
-    <svg class="wave-line" viewBox="0 0 48 16" aria-hidden="true"><path d="M3 8q5 -6 10 0t10 0t10 0t10 0"/></svg>
-    <div class="kicker">What you say to your mum</div>
-    <h2 class="big" id="mum-title">Stays with your mum.</h2>
-    <p class="lead">WhatsApp, iMessage, the note to your doctor. Cloud dictation sends each one to a data centre to be written out. Anása does it on the phone in your hand, and it stays there.</p>
-  </div>
-</section>
-
 <!-- TEASERS -->
 <section class="sec" aria-label="Privacy and pricing">
   <div class="wrap grid grid-2">
@@ -206,8 +200,8 @@
       <!--ill:voice-to-text|--><svg class="ill" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><path d="M171.84 106.14C164.57 120.2 147.67 137.12 130.79 142.32C113.9 147.53 88.44 143.33 70.54 137.39C52.64 131.46 30.21 119.88 23.38 106.71C16.56 93.53 21.91 72.41 29.59 58.34C37.28 44.26 52.96 27.35 69.5 22.25C86.05 17.15 111.37 21.79 128.86 27.75C146.35 33.71 167.28 44.93 174.45 57.99C181.61 71.06 179.12 92.09 171.84 106.14Z" class="f-ground"/><rect x="98" y="38" width="82" height="88" rx="12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="f-paper s-ink"/><path d="M16 63.09C16.5 63.67 18 65.87 19 66.58C20 67.3 21 67.65 22 67.39C23 67.13 24 66.12 25 65.04C26 63.96 27 62.18 28 60.91C29 59.64 30 58.13 31 57.42C32 56.7 33 56.35 34 56.61C35 56.87 36 57.88 37 58.96C38 60.04 39 61.82 40 63.09C41 64.36 42 65.87 43 66.58C44 67.3 45 67.65 46 67.39C47 67.13 48 66.11 49 65.04C50 63.96 51 62.13 52 60.93C53 59.74 54 58.44 55 57.87C56 57.31 57 57.23 58 57.54C59 57.84 60 58.83 61 59.7C62 60.57 63 61.89 64 62.75C65 63.62 66 64.49 67 64.87C68 65.25 69 65.26 70 65.04C71 64.81 72 64.12 73 63.53C74 62.94 75 62.07 76 61.51C77 60.96 78 60.43 79 60.21C80 59.99 81 60.02 82 60.18C83 60.33 84 60.77 85 61.12C86 61.47 87 61.97 88 62.27C89 62.56 90 62.82 91 62.91C92 63.01 93 62.95 94 62.86C95 62.77 96 62.53 97 62.37C98 62.21 99 62.01 100 61.9C101 61.79 102 61.74 103 61.72C104 61.7 105 61.76 106 61.8C107 61.84 108 61.91 109 61.95C110 61.98 111 62 112 62C113 62.01 114 62 115 62C116 62 117 62 118 62C119 62 120 62 121 62C122 62 123 62 124 62C125 62 126 62 127 62C128 62 129 62 130 62C131 62 132 62 133 62C134 62 135 62 136 62C137 62 138 62 139 62C140 62 141 62 142 62C143 62 144 62 145 62C146 62 147 62 148 62C149 62 150 62 151 62C152 62 153 62 154 62C155 62 156 62 157 62C158 62 159 62 160 62C161 62 162 62 163 62C164 62 165 62 166 62C167 62 168 62 169 62C170 62 171.5 62 172 62" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M16 88.94C16.5 88.5 18 87.58 19 86.27C20 84.96 21 82.73 22 81.1C23 79.46 24 77.46 25 76.45C26 75.45 27 74.85 28 75.06C29 75.27 30 76.42 31 77.73C32 79.04 33 81.27 34 82.9C35 84.54 36 86.54 37 87.55C38 88.55 39 89.15 40 88.94C41 88.73 42 87.58 43 86.27C44 84.96 45 82.73 46 81.1C47 79.46 48 77.43 49 76.45C50 75.48 51 74.95 52 75.23C53 75.52 54 76.9 55 78.15C56 79.41 57 81.41 58 82.75C59 84.09 60 85.53 61 86.21C62 86.88 63 87.05 64 86.8C65 86.54 66 85.56 67 84.67C68 83.79 69 82.4 70 81.49C71 80.58 72 79.64 73 79.21C74 78.78 75 78.72 76 78.91C77 79.1 78 79.77 79 80.33C80 80.9 81 81.76 82 82.31C83 82.85 84 83.37 85 83.6C86 83.83 87 83.81 88 83.68C89 83.56 90 83.16 91 82.85C92 82.55 93 82.11 94 81.86C95 81.6 96 81.4 97 81.32C98 81.24 99 81.3 100 81.37C101 81.44 102 81.63 103 81.74C104 81.85 105 81.97 106 82.03C107 82.09 108 82.1 109 82.1C110 82.1 111 82.04 112 82.03C113 82.01 114 82 115 82C116 82 117 82 118 82C119 82 120 82 121 82C122 82 123 82 124 82C125 82 126 82 127 82C128 82 129 82 130 82C131 82 132 82 133 82C134 82 135 82 136 82C137 82 138 82 139 82C140 82 141 82 142 82C143 82 144 82 145 82C146 82 147 82 148 82C149 82 150 82 151 82C152 82 153 82 154 82C155 82 156 82 157 82C158 82 159.5 82 160 82" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M16 102.19C16.5 101.65 18 99.73 19 98.95C20 98.17 21 97.55 22 97.5C23 97.46 24 97.97 25 98.69C26 99.41 27 100.75 28 101.81C29 102.87 30 104.27 31 105.05C32 105.83 33 106.45 34 106.5C35 106.54 36 106.03 37 105.31C38 104.59 39 103.25 40 102.19C41 101.13 42 99.73 43 98.95C44 98.17 45 97.55 46 97.5C47 97.46 48 97.97 49 98.69C50 99.41 51 100.81 52 101.82C53 102.83 54 104.09 55 104.74C56 105.39 57 105.76 58 105.72C59 105.69 60 105.11 61 104.51C62 103.91 63 102.87 64 102.13C65 101.39 66 100.54 67 100.09C68 99.65 69 99.43 70 99.47C71 99.51 72 99.93 73 100.33C74 100.74 75 101.44 76 101.92C77 102.39 78 102.92 79 103.19C80 103.46 81 103.56 82 103.52C83 103.48 84 103.2 85 102.96C86 102.71 87 102.31 88 102.05C89 101.78 90 101.52 91 101.39C92 101.27 93 101.25 94 101.28C95 101.32 96 101.48 97 101.59C98 101.71 99 101.88 100 101.98C101 102.08 102 102.16 103 102.19C104 102.22 105 102.19 106 102.17C107 102.14 108 102.08 109 102.06C110 102.03 111 102.01 112 102C113 101.99 114 102 115 102C116 102 117 102 118 102C119 102 120 102 121 102C122 102 123 102 124 102C125 102 126 102 127 102C128 102 129 102 130 102C131 102 132 102 133 102C134 102 135 102 136 102C137 102 138 102 139 102C140 102 141 102 142 102C143 102 144.5 102 145 102" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M110 118L140 118" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="s-sand-line"/><circle cx="164" cy="112" r="8" class="f-accent-soft"/><path d="M160 112l3.23 3.23l6.12 -6.63" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="s-accent"/><path d="M176 23Q177.4 26.6 181 28Q177.4 29.4 176 33Q174.6 29.4 171 28Q174.6 26.6 176 23Z" class="f-amber"/></svg><!--/ill-->
       <span class="tag">Pricing</span>
       <h2>2,500 words a week, free.</h2>
-      <p>Every feature, no account. Pro is unlimited dictation for $4.99 a month or $29.99 a year, and Lifetime ($99 once) is offered to members who bring in a paying friend.</p>
-      <a class="more" href="pricing.html">See every plan</a>
+      <p>Every feature, no account. Mac: free. iPhone and iPad: 2,500 free words a week, then a one-off <span data-price>$14.99</span> for unlimited.</p>
+      <a class="more" href="pricing.html">See pricing</a>
     </article>
   </div>
 </section>
@@ -219,8 +213,8 @@
       <canvas data-wave="close" aria-hidden="true"></canvas>
       <div class="kicker plain">Get Anása</div>
       <h2 class="big" id="cta-title">Say it. Keep it.</h2>
-      <p class="lead">Free for 2,500 dictated words a week on iPhone and iPad. Pro is unlimited. No weekly limit on the Mac.</p>
-      <div class="badges"><a class="store" href="download.html#iphone" data-placeholder="app-store"><img src="assets/badges/app-store-badge-PLACEHOLDER.svg" width="120" height="40" alt="On the App Store soon"></a><a class="store store-mac" href="download.html#mac" data-placeholder="mac-download"><span class="small">Soon on</span><span class="big">Mac</span></a></div>
+      <p class="lead">Free on the Mac. Free for 2,500 dictated words a week on iPhone and iPad, then unlimited for a one-off <span data-price>$14.99</span>.</p>
+      <div class="badges"><span class="store store-mac store-soon" role="img" aria-label="Coming soon to App Store"><span class="small">Coming soon</span><span class="big">App Store</span></span><span class="store store-mac store-soon" role="img" aria-label="Coming soon to Mac"><span class="small">Coming soon</span><span class="big">Mac</span></span></div>
     </div>
   </div>
 </section>
@@ -234,7 +228,8 @@
   <div class="foot">
     <div>
       <a class="brand" href="index.html" aria-label="Anása home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16q7 -7 14 0t10 0"/><path d="M8 25q9 -8 18 0t14 0"/><path d="M8 34q6 -6 12 0t9 0"/></svg><span>Anása</span></a>
-      <p class="meaning">Anása (ah-NAH-sah). © 2026</p>
+      <p class="meaning">Anása (ah-NAH-sah), “breath” in Greek.</p>
+      <p class="meaning">© 2026 Jason Iliou</p>
       <p class="meaning"><a href="mailto:support@anasa.si">support@anasa.si</a></p>
     </div>
     <nav aria-label="Footer">

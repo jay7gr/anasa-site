@@ -1,27 +1,35 @@
-# Anasa website
+# Anása website
 
 Seven static pages with a shared header and footer. No build step is needed
 to view them: open `site/index.html` from disk. Fonts come from Google Fonts
-(Figtree for text, Caprasimo for headlines, Inter only for the Greek ῦ that
-Figtree lacks). There are no external scripts. The site is always the cream
+(Figtree for text, Caprasimo for headlines, Inter only for Greek letters that
+Figtree lacks). There are no external scripts and no network calls. The site is always the cream
 theme.
 
 | Page | Content |
 |------|---------|
-| `index.html` (Home) | "F\*ck the cloud." / "Relationships are private." with the live demo (Casual, To-do, Email), proof strip, three steps, everyday cards, "What you say to your mum / Stays with your mum.", teasers for Privacy and Pricing, closing call to action |
-| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the four modes (Casual · Email · To-do · Formal; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; languages |
-| `privacy.html` | Local = safe., Your plan. Nothing else. (what the account holds and what never reaches us), Works on a plane., Never trains on you., "Everyone else needs the cloud." comparison |
-| `pricing.html` | 7-day free trial; $1.99 a month, $19.99 a year, $29.99 lifetime (planned prices); what every plan includes; pricing questions |
-| `invite.html` | 10% off for your friend, 10% back for you when they pay; three steps; small print |
-| `faq.html` | Every question, grouped: Privacy, Using it, Plans, Invites |
+| `index.html` (Home) | "F\*ck the cloud." (on the page only; the title and every meta, Open Graph and Twitter tag say "Dictation without the cloud.", founder, 13 Dec 2026) / "Relationships are private.", then the standalone punchline "What you say to your mum stays with your mum." in the headline face (`h2.punch#mum`: top right beside the headline on desktop, straight after "Relationships are private." on phones; always on screen, never inside the demo or on a timer; founder, 16 Dec 2026, 00:28) as the prelude to the animated demo below it. The demo is a short clip (Mum, To-do, Email, with a timeline bar) that starts when it scrolls into view and opens every loop on texting Mum: her question, your dictation, Anása's text sent, her reply; when she replies the punchline's accent lines get an underline. With reduced motion, or before it plays, it shows the finished Mum thread, still, proof strip, three steps, everyday cards, teasers ("Local = safe." and pricing), closing call to action |
+| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the five modes (Casual · Email · To-do · Formal · Firm, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (no competitor names; the note says a few other apps also run on the device); the 21 languages, each cleaned up by the Anása Model |
+| `privacy.html` | The privacy policy (plain English, effective 14 December 2026). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#referrals` now only says the referral offer has ended (17 Dec 2026). |
+| `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase, no warranty, contact |
+| `pricing.html` | "Mac: free. iPhone and iPad: 2,500 free words a week, then a one-off 14.99 for unlimited." (founder, 17 Dec 2026); Free and Pro cards; pricing questions. The price's currency symbol is picked in the browser (`[data-price]`, see `site.js`) |
+| `faq.html` | Every question, grouped: Privacy, Using it, Plans |
 | `download.html` | "Say it. Keep it." with the App Store badge and the Mac download button, then what happens after you download |
+
+The footer on every page links Privacy policy and Terms and shows
+support@anasa.si.
 
 ## Files
 
 - `assets/site.css`: every style, shared by all pages.
 - `assets/site.js`: header hairline and phone menu, fade-ins, the brand
   waves (`<canvas data-wave>`), the Home demo (`#demo`) and the mode switcher
-  (`#modes`). Each part runs only when its elements are on the page.
+  (`#modes`), and the one-off price in the visitor's currency: every
+  `[data-price]` element becomes $14.99, £14.99 or €14.99 (an element that
+  also has `data-currency` gets the symbol only). The region comes from the
+  time zone, then the region subtag in `navigator.languages`; no network or
+  IP lookup. The HTML says $14.99, so the page reads right without
+  JavaScript. Each part runs only when its elements are on the page.
 - Each page keeps its own `<title>`, description, Open Graph tags, one `<h1>`
   and content.
 
@@ -40,11 +48,16 @@ python3 Scripts/design/build-site.py --check   # fail if stale or a rule is brok
 `--check` also fails when a page has no or two `<h1>`, a missing title,
 description or Open Graph tag, a broken link or `#anchor`, a script other
 than `assets/site.js`, `aria-current` on the wrong link, the footer line
-"Anasa (ah-NAH-sah). © 2026" missing, the word "breath"
-anywhere, the old "New" pill above the headline, Anasa in a display
-heading (Caprasimo has no ῦ) or in an upper-case kicker, or when any founder
+Anása (ah-NAH-sah), “breath” in Greek. © 2026 missing from any page
+(founder, 16 Dec 2026), the word "breath" anywhere except that exact footer
+line (breathing and wellness wording included), the old "New" pill above the headline, the old styled name in a
+display heading or an upper-case kicker, the name without its accent
+("Anasa" as a word in text, titles, meta tags, labels or alt text; the
+domain and URLs stay ASCII), or when any founder
 statement is missing: F\*ck the cloud. · Relationships are private. · What
-you say to your mum / Stays with your mum. · Local = safe. · Works on a
+you say to your mum stays with your mum. (h2.punch#mum straight after
+"Relationships are private." and before figure#demo, never inside it;
+the demo opens on the Mum thread) · Local = safe. · Works on a
 plane. · Never trains on you · Small app. Big ears. · See what it fixed ·
 Changes its mind with you · Say it. Keep it. · Everyone else needs the cloud.
 
@@ -63,29 +76,66 @@ python3 Scripts/design/inline-site-illustrations.py           # every page
 python3 Scripts/design/inline-site-illustrations.py --check   # fail if stale
 ```
 
-## Download badges
+## Download badges and store links
 
-The App Store badge (black, 120 × 40, the Apple logo, "Download on the /
-App Store") and the matching black "Download for / Mac" button are drawn as
-inline SVG by `build-site.py`. The Mac app is a direct download, not the Mac
-App Store. Both links are placeholders (`data-placeholder="app-store"`,
-`data-placeholder="mac-download"`, pointing at `download.html#iphone` and
-`#mac`), each shown with "Links go live at launch."
+- **App Store badge.** Apple's official "Download on the App Store" badge
+  artwork must be used unmodified (Apple's marketing guidelines). It could
+  not be fetched from this build environment, so the pages show
+  `assets/badges/app-store-badge-PLACEHOLDER.svg`, a dashed box that says
+  "App Store badge / placeholder". It is never a drawn copy of Apple's badge.
+- **Mac button.** Our own black "Download for / Mac" button, text only, no
+  Apple logo. The Mac app is a direct download, not the Mac App Store.
+- **Links.** `APP_STORE_URL` and `MAC_DOWNLOAD_URL` in `build-site.py` are
+  `None`, so the buttons point at `download.html#iphone` and `#mac`
+  (`data-placeholder`). `--check` prints a `WARN` line for each of these
+  until it is done.
+
+## Launch TODO (for the lead, before publishing)
+
+1. Download Apple's badge (black, English) from
+   https://developer.apple.com/app-store/marketing/guidelines/ (Badges), save
+   it unmodified as `site/assets/badges/download-on-the-app-store.svg`, then
+   run `python3 Scripts/design/build-site.py`. The script picks it up and
+   stops warning; delete the placeholder file.
+2. Until a link is live its button says "Coming soon" and is not a link
+   (founder, 18 Dec 2026: never a dead store link). The day Apple approves
+   v1, set `APP_STORE_URL` in `Scripts/design/build-site.py`. Once a Mac
+   release has `Anasa.dmg` in jay7gr/anasa-updates, set `MAC_RELEASED = True`:
+   the script writes `site/mac/index.html`, so anasa.si/mac always sends
+   people to the newest signed DMG (`releases/latest/download/Anasa.dmg`).
+   Run the script and `--check`, then publish to the site repo.
+3. Publish `privacy.html` before submitting the app: App Store Connect and
+   the paywall link `https://anasa.si/privacy.html`.
+4. `og:image` is `https://anasa.si/assets/img/og-image.png`; after
+   publishing, check a share preview (iMessage, Slack or X).
+
+## Share image and icons
+
+`Scripts/design/build-social-images.py` (Pillow) writes
+`assets/img/og-image.png` (1200 × 630: the wave mark, "Anása" in Figtree,
+"Dictation without the cloud."), `apple-touch-icon.png` (180 × 180) and
+`favicon-32.png` / `favicon-16.png` from `Resources/AppIcon-1024.png`. The
+inline SVG favicon stays as well.
 
 ## Checks
 
 ```bash
 python3 Scripts/design/build-site.py --check
 python3 Scripts/design/inline-site-illustrations.py --check
+python3 Scripts/design/check-site-links.py
 node Scripts/design/screenshot-site.js [out-dir]
 ```
+
+`check-site-links.py` resolves every `href` and `src` (and `https://anasa.si/`
+URLs in meta tags) on every page, anchors included, and lists external links
+without fetching them.
 
 The screenshot script loads every page at 1440, 390 and 375 px with reduced
 motion, saves full-page PNGs, and fails if a page scrolls sideways, logs an
 error, or has text below WCAG AA contrast against what is behind it. At
-390 px it also opens the phone menu (all six pages shown, Esc closes it) and
-saves a shot of it. `PAGES=faq,pricing` limits a run. `screenshots/*.jpg`
-are reduced copies kept for review.
+390 px it also opens the phone menu (the four pages shown, Esc closes it) and
+saves a shot of it. `PAGES=faq,pricing` limits a run. Screenshots are not
+kept in the repository (the old ones showed the old name).
 
 Accessibility: one `<h1>` per page, `aria-current="page"` in the header and
 footer, a skip link, visible focus rings, text at AA contrast, alt text on
@@ -95,69 +145,64 @@ with reduced motion, and the phone menu is a real button with
 
 ## Claims to verify before launch
 
-Every line below is a statement on the site that must be checked, and the
-page changed if it is not true on launch day.
+Every line below is a statement on the site, checked against the code on
+14 December 2026 (copy audit). Re-check on launch day and change the page
+if one is no longer true. `build-site.py --check` bans the audit's removed
+claims (`BANNED_COPY`): "Better hearing", competitor names, "Four modes",
+"stored by us", "Links go live", "Planned prices", "plan check", the old
+screenshots and the old name.
 
 ### Product
 
-- Speech-to-text and clean-up run entirely on the device on iPhone, iPad and
-  Mac; no audio or text is uploaded, stored by us or used for training.
-- "0 bytes of your voice leave your device" (no analytics or crash report
-  carries audio or text).
-- Works fully offline after the one-time voice download, including in
-  airplane mode; the plan check needs a connection only now and then.
-- An account is required and holds only: email, sign-in method, plan and
-  purchases. Nothing said, written or corrected reaches us. Sign in with
-  Apple or email (Download page).
-- Fillers ("um", "uh") are removed and corrections ("six, no, seven") are
-  resolved; History shows what was removed, struck through, on the device.
-- Lists, emails, numbers and times come out formatted (demo examples).
-- Four modes, Casual · Email · To-do · Formal: choosing a mode straight after
-  dictating rewrites the same text in place without dictating again, and
-  the modes also rewrite typed text in the field (How it works, FAQ,
-  Pricing). Check the mode names match the app on launch day.
-- Follows the language you speak; English first, then German, French,
-  Italian, Spanish and Greek work as well; Portuguese, Dutch and more.
-- iPhone keyboard: switch to the Anasa keyboard, tap the wave and talk, tap
-  again to finish (How it works). Check against the shipped gesture.
-- Mac: hold Right ⌘, speak, let go; text lands at the cursor in the app you
-  were using. The Mac app is a direct download (not the Mac App Store).
-- iOS keyboard needs Full Access only to receive text from the Anasa app
-  on the same device; nothing goes online.
-- One plan covers iPhone, iPad and Mac. No word limit.
+- Speech-to-text and clean-up run on the device (iPhone, iPad, Mac); no
+  audio or text is uploaded, kept by us or used for training. The Mac's
+  last-resort Apple Speech pass asks for on-device recognition only
+  (`AppleSpeechFallbackPolicy`).
+- "0 bytes of your voice leave your device": no analytics or crash SDK in
+  the apps; audio files are deleted after delivery (`PendingUtterances`,
+  `TempAudioFiles`; Mac failures up to 24 h, `FailedRecordings`).
+- Works offline after the one-time model download (Wi-Fi by default).
+- No account. Pro is bought and restored with the Apple ID.
+- Fillers removed, corrections resolved; History shows what was removed.
+- Five modes (`DictationMode`): Casual, Email, To-do, Formal, Firm, plus
+  Exact (`DictationChoice.exact`). The How it works demo shows all five.
+- iPhone keyboard: tap the wave; when the mic is off Anása opens to turn it
+  on (`KeyboardAppOpener`), back to the app, talk, tap the tick; with the mic
+  on, hold the wave and let go (docs/APP-REVIEW-NOTES.md test steps).
+- Mac: hold Right ⌘ (or the key chosen in Settings), speak, let go.
+- iOS keyboard needs Full Access so it and the Anása app on the same device can pass dictation requests, text you choose to restyle and the finished text between them, and for haptics; the keyboard never connects to the internet;
+  the keyboard makes no network calls.
+- Free: 2,500 dictated words a week on iPhone and iPad, counted on the
+  device, resets Monday 00:00 local (`FreeWordAllowance`). The Mac is free
+  with no limit and sells nothing (`MacPlanPolicy.weeklyLimitApplies =
+  false`; founder decision, 17 Dec 2026).
 
-### Plans and invites
+### Pricing (founder decision, 17 Dec 2026)
 
-- 7-day free trial, one per email; what happens at the end of the trial
-  (choose a plan to keep dictating; card needed or not).
-- Planned prices: $1.99 a month, $19.99 a year, $29.99 once (lifetime);
-  "Your local price is shown before you pay"; "save 16%" = 19.99 vs
-  12 × 1.99 = 23.88.
-- Monthly and yearly can be stopped at any time and keep working to the end
-  of the paid period.
-- Invite friends: the friend gets 10% off the plan they choose when they
-  join through the link; the inviter gets 10% back after the friend pays
-  (not during the trial); on Lifetime the 10% back is a refund. What "back"
-  means on monthly and yearly (credit or refund) is still open. The small
-  print says "Planned offer. The full terms are published at launch."
+- "Mac: free. iPhone and iPad: 2,500 free words a week, then a one-off
+  14.99 for unlimited." Pro is one App Store payment: $14.99 in the US,
+  £14.99 in the UK, €14.99 in the eurozone. No subscription, no referral
+  offer, no Lifetime tier, no trial, no account, no web checkout.
+- The symbol is chosen in the browser (`site.js`, `[data-price]`): £ for UK
+  visitors, € for eurozone visitors, $ otherwise.
+- `build-site.py --check` fails on any other price, on subscription or
+  referral pricing ("a month", "yearly", "Lifetime", "Invite a friend"),
+  on trial / account / "planned" wording, if the invite page comes back,
+  if site.js makes a network call, and on the headline in the metadata.
 
-### Comparison table (as of 2026, check each competitor's current site)
+### Comparison table (How it works, #private)
 
-- Cloud dictation apps (Wispr Flow, Willow, Aqua Voice) send audio to their
-  servers for transcription and need an account.
-- They do not work without a connection.
-- Their paid plans cost about $12–15 a month.
+- No competitor is named (no public source was kept per cell). "Cloud
+  dictation apps" means apps that send audio to a server: by definition
+  they upload audio and need a connection; "Account: Usually"; "Removes
+  um: Some do".
 - Built-in dictation: on-device or server depends on device, language and
-  settings; no filler or correction clean-up; one language at a time.
+  settings; "Not as a rule" for filler clean-up.
 
-### Links and badges
+### Privacy policy
 
-- App Store and Mac download links are placeholders (`download.html#iphone`,
-  `download.html#mac`).
-- The App Store badge here is a stand-in drawn to Apple's proportions.
-  Before launch, replace it with Apple's official "Download on the App
-  Store" badge artwork, unmodified, as Apple's marketing guidelines require.
-- Check Apple's trademark guidelines before shipping the Apple logo on the
-  self-made "Download for Mac" button; if it is not allowed, drop the logo
-  and keep the black button.
-- Privacy policy, Terms and Support pages do not exist yet.
+Every claim in `privacy.html` maps to code; the list is in the launch
+report on branch `claude/site-launch` and in the policy's own wording.
+Founder to confirm: the legal entity name and postal address (the policy
+names "Anása" and support@anasa.si only), and the governing law for the
+Terms.
