@@ -514,3 +514,50 @@ td.us { font-weight: 700; color: var(--ink); background: var(--accent-soft); }
 .legal li, .legal p { overflow-wrap: anywhere; }
 /* Pricing: Free and the one-off Pro side by side (17 Dec 2026). */
 @media (min-width: 800px) { .prices.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Pricing, SaaS layout (18 Dec 2026): plan cards, the feature table, then
+   the side-by-side comparison (<!--site:compare-->, build-site.py). */
+.promises { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 20px; padding: 0; list-style: none; }
+.promises li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 0.9375rem; color: var(--ink); }
+.promises .ck { width: 18px; height: 18px; }
+.ck { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.plans-sec { padding-top: 0; }
+.plans { display: grid; gap: 16px; }
+@media (min-width: 900px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; } }
+/* Two plans (18 Dec 2026: one Free and one Pro, both for iPhone, iPad and Mac). */
+@media (min-width: 760px) { .plans.plans-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 880px; margin: 0 auto; gap: 20px; align-items: stretch; } }
+.plan { background: var(--raised); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--line); padding: 28px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.plan.best { box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); }
+.plan .name { font: 700 1.0625rem/1.2 var(--body); letter-spacing: 0; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; }
+.plan .for { font-weight: 600; font-size: 0.8125rem; color: var(--hint); }
+.plan .per { min-height: 1.4em; }
+.plan .btn { margin: 18px 0 6px; width: 100%; }
+.checks { list-style: none; padding: 16px 0 0; margin: 0; display: grid; gap: 10px; border-top: 1px solid var(--line); }
+.checks li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); font-size: 0.9688rem; line-height: 1.4; }
+.checks .ck { margin-top: 0; }
+.plan-table td, .compare td { vertical-align: middle; }
+.plan-table thead th, .compare thead th { text-align: left; }
+.plan-table td b { font-weight: 700; color: var(--ink); }
+.yes { display: inline-flex; }
+.yes .ck { width: 22px; height: 22px; }
+.no, .na { color: var(--hint); font-weight: 600; }
+@media (min-width: 760px) {
+  .plan-table tbody th { width: 46%; }
+  .plan-table td { width: 18%; }
+  .plan-table-two tbody th { width: 52%; }
+  .plan-table-two td { width: 24%; }
+  .compare tbody th { width: 20%; }
+  .compare td { font-size: 0.9375rem; }
+}
+.teaser-plans { margin-top: 14px; }
+.teaser-plans b { color: var(--ink); font-weight: 700; }
+@media (min-width: 760px) { .compare table { table-layout: fixed; } }
+@media (max-width: 759px) {
+  /* The feature table on a phone: each row's question, then the plans
+     side by side in short columns (not stacked lines). */
+  .plan-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan-table tbody th { grid-column: 1 / -1; padding-bottom: 12px; }
+  .plan-table td { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 14px 18px; grid-template-columns: none; }
+  .plan-table td + td { border-left: 1px solid var(--line); padding-left: 12px; }
+  .plan-table-two tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

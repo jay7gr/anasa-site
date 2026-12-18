@@ -80,8 +80,8 @@
     <ul>
       <li>Your voice is turned into text on your device, and the clean-up runs there too. We never receive your audio or the text you dictate.</li>
       <li>There is no account. We do not know your name, email address or Apple ID.</li>
-      <li>No analytics, no advertising, no tracking, and nothing you say is used to train anything.</li>
-      <li>The apps go online only to download speech models (when you set up, add a language or an optional model, or when a model they need is missing), to check for Mac updates, and for App Store purchases (handled by Apple). Your device may also download Apple's own on-device speech files from Apple. Each is described below.</li>
+      <li>No advertising, no tracking, and nothing you say is used to train anything. The apps send one small anonymous count a day (how many words, which language, iPhone or Mac, app version), never any text or audio; you can turn it off in Settings.</li>
+      <li>The apps go online only to download speech models (when you set up, add a language or an optional model, or when a model they need is missing), to check for Mac updates, for App Store purchases (handled by Apple), and to send the anonymous daily count unless you turn it off. Your device may also download Apple's own on-device speech files from Apple. Each is described below.</li>
     </ul>
 
     <h2 id="who">Who we are</h2>
@@ -94,7 +94,8 @@
       <li>Audio is saved only for a dictation you start. It is written to a file on your device, turned into text there, and deleted once the text has been delivered.</li>
       <li>On iPhone and iPad, if iOS closes the app before the text is delivered, the recording is kept in the app's own storage (left out of device backups) and finished the next time the app opens. After three failed attempts it is deleted.</li>
       <li>While the microphone is on, the app keeps the last 1.5 seconds of sound in memory, overwritten all the time, so your first word is not cut off. It is never written to disk on its own and is dropped when the microphone turns off. Nothing is saved unless you dictate.</li>
-      <li>On iPhone and iPad, the orange microphone dot shows the whole time the microphone is on, and the session turns itself off after the idle time you choose (one hour at most).</li>
+      <li>On iPhone and iPad with iOS 26 or later, the keyboard turns the microphone on only while you dictate (you hold the wave, or tap to start and tap to finish) and off when you stop, so the orange microphone dot shows only then. Typing, or leaving the keyboard open, never turns it on. The recording is saved to a file shared by the keyboard and the app on your device (left out of backups), turned into text by the keyboard on your device and deleted once the text exists; if the keyboard could not finish it, the Anása app does the next time it opens.</li>
+      <li>On iPhone and iPad, a microphone session started in the Anása app (and the keyboard on iOS 17 to 25) shows the orange microphone dot the whole time the microphone is on, and turns itself off after the idle time you choose (one hour at most).</li>
       <li>On the Mac, the microphone stays on while Anása is running so your first word is not cut off, and macOS shows its microphone indicator. Only those last 1.5 seconds are kept, in memory. Quit Anása to turn the microphone off.</li>
       <li>On the Mac, if a dictation could not be written out and History is on, its audio is kept for up to 24 hours (the three most recent at most) so you can press Try again. It is deleted after a retry that works, when you clear History, or when you turn History off.</li>
       <li>Until Anása's own speech model is on your device, or if it fails, Anása can use Apple's built-in speech recognition on iPhone, iPad or Mac. It always asks for recognition on the device only, so the audio still does not leave your device.</li>
@@ -103,13 +104,13 @@
     <ul>
       <li><strong>History.</strong> What you said and what Anása wrote, with the words it removed. Kept for 30 days by default; you can choose Off, 7 days, 30 days or Forever, and Clear history deletes it all. Text you dictate with Shield or Compose on the Mac is never saved to History.</li>
       <li><strong>What it learns.</strong> Fixes it has learned from your corrections, your dictionary, snippets, styles, the people you add, and the words the keyboard learns as you type.</li>
-      <li><strong>Contacts.</strong> On iPhone and iPad, only if you choose Import from Contacts: Anása shows the names, and only the ones you tick are saved to Your People. On the Mac, only if you turn on Shield's Protect contact names: Shield reads your contacts' names (not numbers, emails or addresses) and holds them in memory so it can hide them. Nothing else from Contacts is kept.</li>
+      <li><strong>Contacts.</strong> On iPhone and iPad, only if you choose Import from Contacts: Anása shows the names, and only the ones you tick are saved to Your People. On the Mac, only if you turn on Shield's Protect names from Contacts: Shield reads your contacts' names (not numbers, emails or addresses) and holds them in memory so it can hide them. Nothing else from Contacts is kept.</li>
       <li><strong>Context.</strong> To fit the words to where you are typing, Anása looks at which app is in front and the text just before your cursor (on the Mac, through Accessibility). It is used for that dictation and not sent anywhere.</li>
-      <li><strong>Shield on the Mac.</strong> When an AI chat is in front, Shield swaps names, emails and other private details for stand-ins in what you dictate, paste or copy there. It holds the real values in memory for up to 24 hours so it can put them back, then drops them. Only your always-hide list is kept, in your Mac's Keychain (this Mac only, not synced). If you turn on Protect contact names, it also hides your contacts' names (see Contacts above). Anása sends nothing; the chat service you use is its own.</li>
+      <li><strong>Shield on the Mac.</strong> When an AI chat is in front, Shield swaps names, emails and other private details for stand-ins in what you dictate, paste or copy there. It holds the real values in memory for up to 24 hours so it can put them back, then drops them. Only your always-hide list is kept, in your Mac's Keychain (this Mac only, not synced). If you turn on Protect names from Contacts, it also hides your contacts' names (see Contacts above). Anása sends nothing; the chat service you use is its own.</li>
       <li><strong>Your free words.</strong> The weekly count of dictated words is a number kept on your device.</li>
       <li><strong>Diagnostic logs.</strong> Timings, lengths, counts and app names, never your words. They are deleted when you clear History. Export diagnostics makes a file that only leaves your device if you choose to share it.</li>
     </ul>
-    <p>The speech models are stored on your device. Anása marks its own speech models to be left out of backups (iCloud Backup on iPhone and iPad, Time Machine on the Mac). On the Mac, Whisper models downloaded into the Hugging Face cache (~/.cache/huggingface) may be included in your own backups. Other app data can be part of your own device backups (iCloud Backup or a computer), like any app's, under your and Apple's control. The keyboard and the app share data through an App Group on the same device. The keyboard never connects to the internet; it asks for Full Access so it and the Anása app on the same device can pass dictation requests, text you choose to restyle and the finished text between them, and for haptics.</p>
+    <p>The speech models are stored on your device. Anása marks its own speech models to be left out of backups (iCloud Backup on iPhone and iPad, Time Machine on the Mac). On the Mac, Whisper models downloaded into the Hugging Face cache (~/.cache/huggingface) may be included in your own backups. Other app data can be part of your own device backups (iCloud Backup or a computer), like any app's, under your and Apple's control. The keyboard and the app share data through an App Group on the same device. The keyboard never connects to the internet; it asks for Full Access so it can record while you dictate (iOS 26 and later, using the Anása app's microphone permission), so it and the Anása app on the same device can pass dictation requests, text you choose to restyle and the finished text between them, and for haptics.</p>
 
     <h2 id="online">What goes online, and why</h2>
     <h3>Speech model downloads</h3>
@@ -117,19 +118,28 @@
     <h3>Mac updates</h3>
     <p>The Mac app downloaded from us checks for updates about once a day, using Sparkle, by reading an update list on github.com and downloading the update it names. It sends no system profile. GitHub sees your IP address.</p>
     <h3>App Store purchases</h3>
-    <p>Pro is bought, restored and managed through Apple's App Store with your Apple ID. Apple handles payment; we never receive your name, email address or card. The app asks Apple which purchases your Apple ID owns so it can unlock Pro. Apple's privacy policy applies to the App Store. There are no purchases in the Mac app.</p>
+    <p>Pro is bought, restored and managed through Apple's App Store with your Apple ID. Apple handles payment; we never receive your name, email address or card. The app asks Apple which purchases your Apple ID owns so it can unlock Pro. Apple's privacy policy applies to the App Store. There are no purchases in the Mac app. To use Pro on your Mac, the iPhone or iPad app can share a small file you send yourself (AirDrop, Messages, Mail or Files): it holds Apple's signed record of the purchase (product, transaction number and dates, no name, email or card). The Mac app checks Apple's signature on the Mac itself and keeps the file there; it sends nothing to us.</p>
+    <h3 id="counts">Anonymous daily count</h3>
+    <p>Your words never leave your device. Anása sends a small anonymous daily count (how many words, which language, iPhone or Mac, app version) so we know how many people use it. No text, no audio, no device ID, no account. Turn it off in Settings.</p>
+    <ul>
+      <li><strong>What is in it.</strong> For one day: the number of words dictated and polished (rounded to the nearest 10), the number of dictations and restyles, words per language, how often each style was used, which speech and clean-up engine ran, the platform, app version and major system version, your plan (free or Pro), whether you reached the free limit, and three yes/no flags (first report ever, first this week, first this month) so we can count active devices without an ID. Days you do not use Anása send nothing.</li>
+      <li><strong>What is never in it.</strong> Your words, audio, History, names, contacts, the apps you use, what you learned or typed, and any identifier for you or your device, including purchase or transaction numbers. No two reports can be linked.</li>
+      <li><strong>Who sends it.</strong> On iPhone and iPad the Anása app sends it when you open it on a later day; the keyboard only adds to a count on your device and never connects to the internet. On the Mac, the Mac app sends it.</li>
+      <li><strong>Where it goes.</strong> To our server at api.anasa.si, run on Cloudflare. The server adds the report to daily totals and drops it: it does not store your IP address or the report itself. No country and no location are kept, not even inside the totals. Like any connection, Cloudflare sees your IP address while the report is received, under its own privacy policy.</li>
+      <li><strong>Turning it off.</strong> Settings › Share anonymous counts (iPhone and iPad), or Settings › Privacy on the Mac. Off means nothing is sent, and counts not sent yet are deleted at once.</li>
+    </ul>
     <h3 id="referrals">Referrals have ended</h3>
-    <p>Until 17 December 2026, test versions of the iPhone and iPad app had a referral offer that could send a random code to our server at api.anasa.si. It has ended: the apps no longer send anything to that server. If you used it and want any records kept for your code deleted, email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a> with the code.</p>
+    <p>Until 17 December 2026, test versions of the iPhone and iPad app had a referral offer that could send a random code to our server at api.anasa.si. It has ended: the apps no longer send referral codes to that server (the same server now receives only the anonymous daily count above). If you used it and want any records kept for your code deleted, email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a> with the code.</p>
 
     <h3>When you contact us</h3>
     <p>If you email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a>, we receive your email address and what you send, including a diagnostics file if you attach one. We use it only to answer you.</p>
     <h3>Crash reports from Apple</h3>
-    <p>If you have turned on Share with App Developers in your device's Analytics settings, Apple may share crash reports and usage statistics with us. Apple controls this, and you can turn it off at any time. Anása itself contains no analytics or crash-reporting code.</p>
+    <p>If you have turned on Share with App Developers in your device's Analytics settings, Apple may share crash reports and usage statistics with us. Apple controls this, and you can turn it off at any time. Apart from the anonymous daily count above, Anása itself contains no analytics or crash-reporting code.</p>
 
     <h2 id="never">What we never do</h2>
     <ul>
       <li>We never receive, keep or listen to your voice, and never receive the text you dictate or type.</li>
-      <li>No analytics, no advertising, no tracking across apps or websites, and no third-party code that collects data.</li>
+      <li>No advertising, no tracking across apps or websites, and no third-party code that collects data. The only thing the apps send about how they are used is the anonymous daily count, and you can turn it off.</li>
       <li>We never sell or share your data.</li>
       <li>Nothing you say or write is used to train any model, ours or anyone's.</li>
       <li>No account, no sign-in, no email list.</li>
@@ -137,9 +147,9 @@
 
     <h2 id="permissions">Permissions</h2>
     <ul>
-      <li><strong>Microphone</strong>: to hear you when you dictate.</li>
-      <li><strong>Contacts</strong> (optional): on iPhone and iPad only for Import from Contacts; on the Mac only if you turn on Shield's Protect contact names, which reads your contacts' names (not numbers, emails or addresses) and holds them in memory so Shield can hide them.</li>
-      <li><strong>Keyboard Full Access</strong> (iPhone and iPad): so the keyboard and the Anása app on the same device can pass dictation requests, text you choose to restyle and the finished text between them, and for haptics. Nothing goes to the internet; typing works without it.</li>
+      <li><strong>Microphone</strong>: to hear you when you dictate. On iPhone and iPad with iOS 26 or later, the keyboard uses this same permission, only while you dictate.</li>
+      <li><strong>Contacts</strong> (optional): on iPhone and iPad only for Import from Contacts; on the Mac only if you turn on Shield's Protect names from Contacts, which reads your contacts' names (not numbers, emails or addresses) and holds them in memory so Shield can hide them.</li>
+      <li><strong>Keyboard Full Access</strong> (iPhone and iPad): so the keyboard can record while you dictate (iOS 26 and later), so it and the Anása app on the same device can pass dictation requests, text you choose to restyle and the finished text between them, and for haptics. Nothing goes to the internet; typing works without it.</li>
       <li><strong>Accessibility and Input Monitoring</strong> (Mac): to notice your dictation key and put the text at your cursor.</li>
     </ul>
 

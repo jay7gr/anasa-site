@@ -124,9 +124,9 @@
              '<p class="receipt">Delivered</p><div class="reply"><p class="bubble in typing" aria-hidden="true"><span></span><span></span><span></span></p>' +
              '<p class="bubble in said-back">Oh, darling. I’m crying. Calling you now.</p></div></div>' },
       { app: 'Notes', icon: 'todo', label: 'Anása writes', where: 'On this iPhone · offline · nothing uploaded',
-        raw: 'okay so for tomorrow, buy milk, uh, book the dentist, and call the landlord',
-        marked: '<s>okay so</s> for tomorrow, buy milk, <s>uh,</s> book the dentist, and call the landlord',
-        out: '<div class="paper"><span class="t">Tomorrow</span><ul><li>Buy milk</li><li>Book the dentist</li><li>Call the landlord</li></ul></div>' },
+        raw: 'okay so, buy milk, uh, book the dentist, and call the landlord',
+        marked: '<s>okay so,</s> buy milk, <s>uh,</s> book the dentist, and call the landlord',
+        out: '<div class="paper"><ul><li>Buy milk</li><li>Book the dentist</li><li>Call the landlord</li></ul></div>' },
       { app: 'Mail', icon: 'mail', label: 'Anása writes', where: 'On this Mac · offline · nothing uploaded',
         raw: 'hi Sam, thanks for the draft, um, I’ll send notes by Friday, actually Thursday, best, Emma',
         marked: 'hi Sam, thanks for the draft, <s>um,</s> I’ll send notes by <s>Friday, actually</s> <span class="fix">Thursday</span>, best, Emma',
@@ -253,14 +253,14 @@
   window.addEventListener('resize', loop);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
   reduce.addEventListener?.('change', () => { if (reduce.matches && setPaused) setPaused(true); loop(); });
-  // The one-off price (founder decision, 17 Dec 2026): 14.99 in the
+  // The one-off price (founder decision, 17 Dec 2026): 19.99 in the
   // visitor's currency, as the App Store charges it. £ for the UK, € for
   // the eurozone, $ otherwise. Guessed in the browser from the time zone,
   // then the region in navigator.languages: no network call, no IP lookup.
-  // The HTML says $14.99, so the page reads right without JavaScript.
+  // The HTML says $19.99, so the page reads right without JavaScript.
   const prices = document.querySelectorAll('[data-price]');
   if (prices.length) {
-    const AMOUNT = '14.99';
+    const AMOUNT = '19.99';
     const EURO = new Set(['AT', 'BE', 'BG', 'HR', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE', 'IT', 'LV', 'LT',
       'LU', 'MT', 'NL', 'PT', 'SK', 'SI', 'ES', 'MC', 'SM', 'VA', 'AD', 'ME', 'XK']);
     const UK = new Set(['GB', 'UK', 'IM', 'JE', 'GG']);

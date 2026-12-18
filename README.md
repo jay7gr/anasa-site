@@ -9,10 +9,10 @@ theme.
 | Page | Content |
 |------|---------|
 | `index.html` (Home) | "F\*ck the cloud." (on the page only; the title and every meta, Open Graph and Twitter tag say "Dictation without the cloud.", founder, 13 Dec 2026) / "Relationships are private.", then the standalone punchline "What you say to your mum stays with your mum." in the headline face (`h2.punch#mum`: top right beside the headline on desktop, straight after "Relationships are private." on phones; always on screen, never inside the demo or on a timer; founder, 16 Dec 2026, 00:28) as the prelude to the animated demo below it. The demo is a short clip (Mum, To-do, Email, with a timeline bar) that starts when it scrolls into view and opens every loop on texting Mum: her question, your dictation, Anása's text sent, her reply; when she replies the punchline's accent lines get an underline. With reduced motion, or before it plays, it shows the finished Mum thread, still, proof strip, three steps, everyday cards, teasers ("Local = safe." and pricing), closing call to action |
-| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the five modes (Casual · Email · To-do · Formal · Firm, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (no competitor names; the note says a few other apps also run on the device); the 21 languages, each cleaned up by the Anása Model |
+| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the five modes (Casual · Email · To-do · Formal · Firm, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (`<!--site:compare-private-->`: cloud apps and built-in, each column naming its apps; the note names the other on-device apps and links the full table); the 21 languages, each cleaned up by the Anása Model |
 | `privacy.html` | The privacy policy (plain English, effective 14 December 2026). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#referrals` now only says the referral offer has ended (17 Dec 2026). |
-| `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase, no warranty, contact |
-| `pricing.html` | "Mac: free. iPhone and iPad: 2,500 free words a week, then a one-off 14.99 for unlimited." (founder, 17 Dec 2026); Free and Pro cards; pricing questions. The price's currency symbol is picked in the browser (`[data-price]`, see `site.js`) |
+| `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase tied to the Apple ID (stays unlocked, works offline; apart from a serious breach of the terms, only Apple can take it back), `#stop`: if we stop, the copy keeps working as far as Apple's rules allow, with no obligation to update, support or keep it available and no liability to the extent the law allows, consumer rights unaffected (founder, 18 Dec 2026), no warranty, contact |
+| `pricing.html` | "iPhone, iPad and Mac: 2,500 free words a week, then a one-off 19.99 for unlimited on all three." (founder, 18 Dec 2026: the Mac is bundled with the iPhone purchase); one Free and one Pro card, both for iPhone, iPad and Mac; pricing questions. The price's currency symbol is picked in the browser (`[data-price]`, see `site.js`) |
 | `faq.html` | Every question, grouped: Privacy, Using it, Plans |
 | `download.html` | "Say it. Keep it." with the App Store badge and the Mac download button, then what happens after you download |
 
@@ -25,10 +25,10 @@ support@anasa.si.
 - `assets/site.js`: header hairline and phone menu, fade-ins, the brand
   waves (`<canvas data-wave>`), the Home demo (`#demo`) and the mode switcher
   (`#modes`), and the one-off price in the visitor's currency: every
-  `[data-price]` element becomes $14.99, £14.99 or €14.99 (an element that
+  `[data-price]` element becomes $19.99, £19.99 or €19.99 (an element that
   also has `data-currency` gets the symbol only). The region comes from the
   time zone, then the region subtag in `navigator.languages`; no network or
-  IP lookup. The HTML says $14.99, so the page reads right without
+  IP lookup. The HTML says $19.99, so the page reads right without
   JavaScript. Each part runs only when its elements are on the page.
 - Each page keeps its own `<title>`, description, Open Graph tags, one `<h1>`
   and content.
@@ -148,7 +148,7 @@ with reduced motion, and the phone menu is a real button with
 Every line below is a statement on the site, checked against the code on
 14 December 2026 (copy audit). Re-check on launch day and change the page
 if one is no longer true. `build-site.py --check` bans the audit's removed
-claims (`BANNED_COPY`): "Better hearing", competitor names, "Four modes",
+claims (`BANNED_COPY`): "Better hearing", competitor names outside the comparison blocks, "Four modes",
 "stored by us", "Links go live", "Planned prices", "plan check", the old
 screenshots and the old name.
 
@@ -159,7 +159,9 @@ screenshots and the old name.
   last-resort Apple Speech pass asks for on-device recognition only
   (`AppleSpeechFallbackPolicy`).
 - "0 bytes of your voice leave your device": no analytics or crash SDK in
-  the apps; audio files are deleted after delivery (`PendingUtterances`,
+  the apps; the only usage data is the anonymous daily count
+  (`UsageCounts`, `docs/METRICS.md`), on by default with a switch, never
+  text or audio; audio files are deleted after delivery (`PendingUtterances`,
   `TempAudioFiles`; Mac failures up to 24 h, `FailedRecordings`).
 - Works offline after the one-time model download (Wi-Fi by default).
 - No account. Pro is bought and restored with the Apple ID.
@@ -172,32 +174,59 @@ screenshots and the old name.
 - Mac: hold Right ⌘ (or the key chosen in Settings), speak, let go.
 - iOS keyboard needs Full Access so it and the Anása app on the same device can pass dictation requests, text you choose to restyle and the finished text between them, and for haptics; the keyboard never connects to the internet;
   the keyboard makes no network calls.
-- Free: 2,500 dictated words a week on iPhone and iPad, counted on the
-  device, resets Monday 00:00 local (`FreeWordAllowance`). The Mac is free
-  with no limit and sells nothing (`MacPlanPolicy.weeklyLimitApplies =
-  false`; founder decision, 17 Dec 2026).
+- Free: 2,500 dictated words a week on each iPhone, iPad and Mac, counted
+  on the device, resets Monday 00:00 local (`FreeWordAllowance`). The Mac
+  sells nothing: Pro is bought in the iPhone or iPad app and sent to the Mac
+  as a `.anasapro` file (`BundledPro`, `MacPlanPolicy.weeklyLimitApplies =
+  true`; founder decision, 18 Dec 2026).
 
-### Pricing (founder decision, 17 Dec 2026)
+### Pricing (founder decisions, 17 and 18 Dec 2026)
 
-- "Mac: free. iPhone and iPad: 2,500 free words a week, then a one-off
-  14.99 for unlimited." Pro is one App Store payment: $14.99 in the US,
-  £14.99 in the UK, €14.99 in the eurozone. No subscription, no referral
+- "iPhone, iPad and Mac: 2,500 free words a week, then a one-off 19.99 for
+  unlimited on all three." One purchase covers iPhone, iPad and Mac ("The
+  Mac version should be bundled with the ios", 18 Dec 2026); a Mac-only
+  person stays on the free plan. `--check` fails if a page still says the
+  Mac is free (`MAC_FREE_RETIRED`). Pro is one App Store payment: $19.99 in the US,
+  £19.99 in the UK, €19.99 in the eurozone. No subscription, no referral
   offer, no Lifetime tier, no trial, no account, no web checkout.
 - The symbol is chosen in the browser (`site.js`, `[data-price]`): £ for UK
   visitors, € for eurozone visitors, $ otherwise.
+- Every page shows ONE price, in the visitor's currency (founder, 18 Dec
+  2026): no page lists the three currencies. Every price in the copy sits in
+  `[data-price]` (the HTML says $19.99); metadata says $19.99 only.
+  `--check` fails on a bare price or a currency list.
+- The pricing page (18 Dec 2026): plan cards (Free, Pro once; both iPhone, iPad and Mac), the
+  full feature table, then the side-by-side comparison, generated into
+  `<!--site:compare-->` by `build-site.py`. It compares Anása with groups of
+  apps (cloud, other on-device, built-in), and each group names the apps it
+  stands for (founder, 18 Dec 2026: "names the cloud apps and the non-cloud
+  apps in the comparison"): in the column header and, linked to each app's
+  own site, in the note. The same data fills the How it works table
+  (`<!--site:compare-private-->`) and the FAQ answer on the FAQ and pricing
+  pages (`<!--site:compare-names-->`). A company name anywhere else fails
+  `--check`.
 - `build-site.py --check` fails on any other price, on subscription or
   referral pricing ("a month", "yearly", "Lifetime", "Invite a friend"),
   on trial / account / "planned" wording, if the invite page comes back,
   if site.js makes a network call, and on the headline in the metadata.
 
-### Comparison table (How it works, #private)
+### Comparison tables (pricing, How it works, FAQ)
 
-- No competitor is named (no public source was kept per cell). "Cloud
-  dictation apps" means apps that send audio to a server: by definition
-  they upload audio and need a connection; "Account: Usually"; "Removes
-  um: Some do".
-- Built-in dictation: on-device or server depends on device, language and
-  settings; "Not as a rule" for filler clean-up.
+- Groups, each naming its apps (`COMPARE_GROUPS` in `build-site.py`;
+  research with sources, 18 Dec 2026). An app is named in a group only if
+  every cell of that column is true for it.
+- Cloud dictation apps (Wispr Flow, Willow, Aqua Voice, Typeless): audio goes
+  to a server by default. Willow has an optional offline mode on Mac and
+  iPhone and Aqua Voice says offline varies, hence "On their servers, by
+  default" and "Mostly not" offline. Account "Usually"; removes um "Yes, on their servers" (all four do).
+- Other on-device apps (Superwhisper, MacWhisper, VoiceInk): no longer
+  Mac-only (Superwhisper and VoiceInk have iPhone keyboards and also offer
+  cloud models), hence "Some" for the keyboard and "some offer cloud models
+  too"; clean-up "Most do, with an AI model you pick".
+- Built-in dictation (Apple Dictation): on-device or Apple's servers depends
+  on device, language and settings; "Not as a rule" for filler clean-up.
+- The note keeps "As of December 2026", tells people to check each app's own
+  site, and says names and trademarks belong to their owners.
 
 ### Privacy policy
 
