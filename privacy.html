@@ -81,7 +81,7 @@
       <li>Your voice is turned into text on your device, and the clean-up runs there too. We never receive your audio or the text you dictate.</li>
       <li>There is no account. We do not know your name, email address or Apple ID.</li>
       <li>No advertising, no tracking, and nothing you say is used to train anything. The apps send one small anonymous count a day (how many words, which language, iPhone or Mac, app version), never any text or audio; you can turn it off in Settings.</li>
-      <li>The apps go online only to download speech models (when you set up, add a language or an optional model, or when a model they need is missing), to check for Mac updates, for App Store purchases (handled by Apple), and to send the anonymous daily count unless you turn it off. Your device may also download Apple's own on-device speech files from Apple. Each is described below.</li>
+      <li>The apps go online only to download speech models (when you set up, add a language or an optional model, or when a model they need is missing), to check for Mac updates, for App Store purchases (handled by Apple), and to send the anonymous daily count unless you turn it off. If you buy Pro + Family, the iPhone or iPad app also asks our server for your family codes. Your device may also download Apple's own on-device speech files from Apple. Each is described below.</li>
     </ul>
 
     <h2 id="who">Who we are</h2>
@@ -119,6 +119,8 @@
     <p>The Mac app downloaded from us checks for updates about once a day, using Sparkle, by reading an update list on github.com and downloading the update it names. It sends no system profile. GitHub sees your IP address.</p>
     <h3>App Store purchases</h3>
     <p>Pro is bought, restored and managed through Apple's App Store with your Apple ID. Apple handles payment; we never receive your name, email address or card. The app asks Apple which purchases your Apple ID owns so it can unlock Pro. Apple's privacy policy applies to the App Store. There are no purchases in the Mac app. To use Pro on your Mac, the iPhone or iPad app can share a small file you send yourself (AirDrop, Messages, Mail or Files): it holds Apple's signed record of the purchase (product, transaction number and dates, no name, email or card). The Mac app checks Apple's signature on the Mac itself and keeps the file there; it sends nothing to us.</p>
+    <h3 id="family">Pro + Family codes</h3>
+    <p>If you buy Pro + Family, the iPhone or iPad app sends Apple's signed record of that purchase to our server at api.anasa.si when you open Your family codes or share a code. The server checks Apple's signature and hands out the codes. It keeps only a one-way fingerprint of the purchase number and the 3 codes given out for it, with their expiry dates: no name, email, Apple ID, device or IP address. The codes are Apple offer codes; when someone redeems one, Apple handles it under Apple's privacy policy, and we are not told who redeemed it. The app keeps a copy of your codes on your device so they show offline.</p>
     <h3 id="counts">Anonymous daily count</h3>
     <p>Your words never leave your device. Anása sends a small anonymous daily count (how many words, which language, iPhone or Mac, app version) so we know how many people use it. No text, no audio, no device ID, no account. Turn it off in Settings.</p>
     <ul>
@@ -129,7 +131,7 @@
       <li><strong>Turning it off.</strong> Settings › Share anonymous counts (iPhone and iPad), or Settings › Privacy on the Mac. Off means nothing is sent, and counts not sent yet are deleted at once.</li>
     </ul>
     <h3 id="referrals">Referrals have ended</h3>
-    <p>Until 17 December 2026, test versions of the iPhone and iPad app had a referral offer that could send a random code to our server at api.anasa.si. It has ended: the apps no longer send referral codes to that server (the same server now receives only the anonymous daily count above). If you used it and want any records kept for your code deleted, email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a> with the code.</p>
+    <p>Until 17 December 2026, test versions of the iPhone and iPad app had a referral offer that could send a random code to our server at api.anasa.si. It has ended: the apps no longer send referral codes to that server (the same server now receives only the anonymous daily count and the Pro + Family requests above). If you used it and want any records kept for your code deleted, email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a> with the code.</p>
 
     <h3>When you contact us</h3>
     <p>If you email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a>, we receive your email address and what you send, including a diagnostics file if you attach one. We use it only to answer you.</p>
