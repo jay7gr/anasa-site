@@ -21,8 +21,8 @@ waves #8DB8E0 / #9CC3E6) lives only under `:root[data-theme="dark"]`.
 | Page | Content |
 |------|---------|
 | `index.html` (Home) | Paper and Ink hero (21 Dec 2026): "Voice keyboard for iPhone, iPad and Mac", "Most AI keyboards send your voice to a server. Anása never does.", "Your keyboard knows everything about you. Ours keeps it to itself.", the sub-line (both in one text style), Get it for iPhone / Get it for Mac (`download.html#iphone` / `#mac`) and "Free for 2,500 words a week. Pro is $19.99 once.", beside the "You said / Anása wrote, in Email mode" card that ends "On this iPhone · offline · nothing uploaded"; then `section#private` (founder, 21 Dec 2026): "Relationships are private." and the mom line (`h2.punch#mom`, naming whoever the tab is for) beside the demo of three private messages (Mom, Doctor, Partner, each with "What that one message gives away", a timeline bar, still with reduced motion), then the flow ("Turn on airplane mode. It still works.": a cloud keyboard's lane with the server outside the phone, Anása's lane with every step on it, and "See who does" to `compare.html`); four facts; three steps; "Made for the things you write most." with the modes switcher (`#modes`: Casual, Email, To-do, Formal); "Pay once. Keep it." (Free and Pro, plus a third tier from the `pf-home-*` blocks while the codes plan is on sale), closing call to action. "Local = safe." left Home on 21 Dec 2026 (the flow says it; How it works keeps it). The title, og:title and twitter:title are the headline itself (`META_LINE`); the descriptions go on from it. "Dictation without the cloud." is retired. The site says "mom", never the British spelling (--check). |
-| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the four modes (Casual · Email · To-do · Formal, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Most others need the cloud." (Side by side: kicker, heading and lead, then "See the full comparison" to `compare.html#cloud`); the 21 languages, each cleaned up by the Anása Model |
-| `compare.html` | "How Anása compares.": "Most others need the cloud." (`#cloud`, the short table) and "What you get, next to the rest." (`#full`, the full table), both generated; "Compare" in the menu and footer |
+| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the four modes (Casual · Email · To-do · Formal, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Most others need the cloud." (Side by side: kicker, heading and lead, then "See how we compare" to `compare.html`); the 21 languages, each cleaned up by the Anása Model |
+| `compare.html` | "Pay less. Keep it private.": three numbers (92% less, 0 words sent, 1 payment), then one table of six rows (generated: `COMPARE_ROWS`), with the sums behind the 92% in the note under it (`CLOUD_YEARLY`, `SAVING`) |
 | `privacy.html` | The privacy policy (plain English, effective 21 December 2026: the day its current wording is published; when what it says changes, change both "Effective date" lines on the page and this date together, a test compares them). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#counts` describes the anonymous daily count; `#referrals` now only says the referral offer has ended (17 Dec 2026). |
 | `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase tied to the Apple ID (stays unlocked, works offline; apart from a serious breach of the terms, only Apple can take it back), `#stop`: if we stop, the copy keeps working as far as Apple's rules allow, with no obligation to update, support or keep it available and no liability to the extent the law allows, consumer rights unaffected (founder, 18 Dec 2026), no warranty, contact |
 | `pricing.html` | "iPhone, iPad and Mac: 2,500 free words a week, then a one-off 19.99 for unlimited on all three." (founder, 18 Dec 2026: the Mac is bundled with the iPhone purchase); one Free and one Pro card, both for iPhone, iPad and Mac; pricing questions. The price's currency symbol is picked in the browser (`[data-price]`, see `site.js`) |
@@ -225,24 +225,15 @@ mode (`RETIRED_MODES`).
   2026): no page lists the three currencies. Every price in the copy sits in
   `[data-price]` (the HTML says $19.99); metadata says $19.99 only.
   `--check` fails on a bare price or a currency list.
-- The pricing page (18 Dec 2026): plan cards (Free, Pro once; both iPhone, iPad and Mac), the
-  full feature table, then the Side by side section ("What you get, next to
-  the rest.") linking to `compare.html#full`.
+- The pricing page (18 Dec 2026): plan cards, the full feature table, then
+  the Side by side section ("Pay less. Keep it private.") linking to
+  `compare.html`.
 - The compare page (21 Dec 2026, "Compare" in the menu after How it works):
-  "How Anása compares.", then "Most others need the cloud." with the
-  short table (`<!--site:compare-private-->`) and "What you get, next to the
-  rest." with the full one (`<!--site:compare-->`), generated by
-  `build-site.py`; the tables are on no other page. It is about the iPhone
-  and iPad keyboard: the Apple column is "Built-in iPhone keyboard", and no
-  row or cell names another platform. The row "What it costs over 2 years"
-  waits for verified prices (`COST_ROW`, a marked TODO in `build-site.py`;
-  `--check` warns until it is set). It compares Anása with groups of
-  apps (cloud, other on-device, built-in), and each group names the apps it
-  stands for (founder, 18 Dec 2026: "names the cloud apps and the non-cloud
-  apps in the comparison"): in the column header and, linked to each app's
-  own site, in the note. The same data fills the FAQ answer on the FAQ and pricing
-  pages (`<!--site:compare-names-->`). A company name anywhere else fails
-  `--check`.
+  three numbers and one table of six rows (`<!--site:compare-->`), on no
+  other page. It is about the iPhone and iPad keyboard; no row or cell names
+  another platform. The saving is worked out in `build-site.py`
+  (`CLOUD_YEARLY`, `SAVING`): recheck the prices every few months and change
+  `COST_CHECKED`; `--check` fails if a page says another percentage.
 - `build-site.py --check` fails on any other price, on subscription or
   referral pricing ("a month", "yearly", "Lifetime", "Invite a friend"),
   on trial / account / "planned" wording, if the invite page comes back,

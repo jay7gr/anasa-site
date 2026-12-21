@@ -87,6 +87,8 @@ p { margin: 0; }
 .mark path { fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 500 1.375rem/1 var(--serif); letter-spacing: -0.01em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .brand:hover { color: var(--ink); }
+/* One fixed size everywhere: a drawing, not text, so no font can change it. */
+.brand .word { width: 54.9px; height: 22px; flex: none; fill: currentColor; stroke: none; }
 
 /* Header: wordmark left, pages, then the one solid button.
    Below 1000px the pages fold into a menu button and panel. */
@@ -645,7 +647,6 @@ td small { display: block; margin-top: 4px; font-weight: 400; font-size: 0.8125r
 .foot { display: grid; gap: 20px; padding-top: 28px; border-top: 1px solid var(--line); }
 .foot > div { min-width: 0; }
 @media (min-width: 860px) { .foot { grid-template-columns: 1fr auto; align-items: end; } }
-.foot .brand { font-size: 1.25rem; }
 .foot ul { list-style: none; margin: 0 0 0 -10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .foot ul a { display: inline-block; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: var(--ink-2); font-weight: 400; }
 .foot ul a:hover { color: var(--ink); text-decoration: underline; }
@@ -674,3 +675,9 @@ td small { display: block; margin-top: 4px; font-weight: 400; font-size: 0.8125r
 .legal ul { padding-left: 1.25em; }
 .legal li + li { margin-top: 8px; }
 .legal li, .legal p { overflow-wrap: anywhere; }
+
+/* Compare: three numbers worth remembering, above the table. */
+.big-facts { margin-bottom: clamp(32px, 5vw, 56px); }
+.big-facts b { font-size: clamp(2.25rem, 4.6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+.big-facts p { font-size: 1.0625rem; }
+@media (min-width: 640px) { .facts.big-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .facts.big-facts li, .facts.big-facts li:nth-child(n) { padding: 32px 24px; border-top: 0; border-left: 1px solid var(--line); } .facts.big-facts li:first-child { padding-left: 0; border-left: 0; } .facts.big-facts li:last-child { padding-right: 0; } }
