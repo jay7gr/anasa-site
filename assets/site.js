@@ -139,17 +139,17 @@
         raw: 'um mom, I lost my job on Friday, I haven’t, uh, I haven’t told Dan yet and we can’t cover the mortgage in January',
         marked: '<s>um</s> mom, I lost my job on Friday, <s>I haven’t, uh,</s> I haven’t told Dan yet and we can’t cover the mortgage in January',
         out: '<div class="thread"><p class="bubble me">Mom, I lost my job on Friday. I haven’t told Dan yet, and we can’t cover the mortgage in January.</p><p class="receipt">Delivered</p></div>',
-        gives: 'Your job. Your money. What Dan doesn’t know.' },
+        gives: 'You lost your job, money is tight, and Dan doesn’t know yet.' },
       { who: 'doctor', app: 'Mail', icon: 'mail', label: 'Anása writes, in an email to Dr. Patel',
         raw: 'hi Dr. Patel, um, the lump is bigger than last month and I’m, I’m scared to tell my family, can I come in this week',
         marked: 'hi Dr. Patel, <s>um,</s> the lump is bigger than last month and <s>I’m,</s> I’m scared to tell my family, can I come in this week',
         out: '<div class="paper"><p>Hi Dr. Patel, the lump is bigger than last month, and I’m scared to tell my family. Can I come in this week?</p></div>',
-        gives: 'Your health. Your fear. Who hasn’t been told.' },
+        gives: 'You found a lump, you’re scared, and your family doesn’t know.' },
       { who: 'partner', app: 'Messages', icon: 'msg', chat: true, label: 'Anása writes, in your thread with your partner',
         raw: 'I don’t think we’re okay, um, I want to try counseling before we, before we tell the kids anything',
         marked: 'I don’t think we’re okay, <s>um,</s> I want to try counseling <s>before we,</s> before we tell the kids anything',
         out: '<div class="thread"><p class="bubble me">I don’t think we’re okay. I want to try counseling before we tell the kids anything.</p><p class="receipt">Delivered</p></div>',
-        gives: 'Your marriage. Your kids. What you haven’t said out loud.' },
+        gives: 'Your marriage is in trouble, and the kids don’t know yet.' },
     ];
     const said = document.getElementById('said'), out = document.getElementById('out');
     const written = document.getElementById('written'), stateText = document.getElementById('stateText');
