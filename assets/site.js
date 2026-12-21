@@ -1,7 +1,7 @@
 // Anasa website: shared behaviour for every page in site/.
 // Each part runs only when its elements are on the page:
-//   header hairline + mobile menu, fade-ins, the brand waves (canvases with
-//   data-wave), the Home demo (#demo), the mode switcher (#modes) and the
+//   header hairline + mobile menu, the Light/Dark pill, fade-ins, the brand waves (canvases with
+//   data-wave), the Home demo (#demo: Mom, Doctor, Partner), the mode switcher (#modes) and the
 //   one-off prices in the visitor's currency ([data-price]).
 (() => {
   const root = document.documentElement;
@@ -39,6 +39,27 @@
       window.matchMedia('(min-width: 1000px)').addEventListener?.('change', e => { if (e.matches) setOpen(false, false); });
     }
   }
+
+  // Light/Dark pill (founder, 21 Dec 2026): light unless the visitor picks
+  // Dark here; never from the system setting. The choice is kept in
+  // localStorage ('anasa-theme'); the script in <head> applies it before
+  // the first paint. Dark sets data-theme="dark" on <html> and the theme
+  // colour to the dark page.
+  const themeButtons = [...document.querySelectorAll('[data-theme-set]')];
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const showTheme = () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    themeButtons.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.themeSet === 'dark') === dark)));
+    if (themeColor) themeColor.setAttribute('content', dark ? '#141413' : '#FAF8F4');
+  };
+  themeButtons.forEach(b => b.addEventListener('click', () => {
+    const dark = b.dataset.themeSet === 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('anasa-theme', dark ? 'dark' : 'light'); } catch (e) { /* private mode: this page only */ }
+    showTheme();
+    if (typeof loop === 'function') loop();  // redraw the waves in the new blue
+  }));
+  showTheme();
 
   // Fade sections in as they arrive.
   const io = 'IntersectionObserver' in window && !reduce.matches
@@ -99,43 +120,43 @@
     if (!reduce.matches && !document.hidden) loop();
   }
 
-  // Home demo: a short clip of three things people write. It opens on the
-  // private one, texting Mum: she asks, you say it, Anása writes and sends
-  // it, she replies. The mum line (#mum, "What you say to your mum stays
-  // with your mum.") is its prelude: a standalone heading right before the
-  // demo, always shown (founder, 16 Dec 2026). The clip starts when the
-  // demo scrolls into view, so phone visitors see it from the Mum scene.
-  // With reduced motion it stays still on the finished Mum thread.
+  // Home demo (founder, 21 Dec 2026): three private messages, Mom, Doctor
+  // and Partner. Each: what you say (fillers struck out), what Anása writes
+  // on your device, and what that one message gives away. The headline
+  // above it (#mom, "What you say to your mom stays with your mom.") names
+  // whoever the tab is for. The clip starts when the demo scrolls into
+  // view; until then, without JavaScript and with reduced motion it shows
+  // the finished Mom scene.
   const demo = document.getElementById('demo');
   let setPaused = null;
   if (demo) {
     const ICONS = {
       msg: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
-      todo: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18h2"/></svg>',
       mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>',
     };
     const SCENES = [
-      // The private one (mum: true): a Messages thread with Mum.
-      { app: 'Messages', icon: 'msg', label: 'Anása writes, in your thread with Mum', where: 'On this iPhone · offline · nothing uploaded', mum: true,
-        raw: 'um Mum, are you sitting down, okay, we’re having a baby, due in June, don’t tell Dad yet, no, actually, you can tell Dad',
-        marked: '<s>um</s> Mum, are you sitting down<s>, okay</s>, we’re having a baby, due in June, <s>don’t tell Dad yet, no, actually,</s> <span class="fix">you can tell Dad</span>',
-        out: '<div class="thread" data-step="3"><p class="bubble in">So? What did they say at the scan, love?</p>' +
-             '<p class="bubble me">Mum, are you sitting down? We’re having a baby, due in June. You can tell Dad.</p>' +
-             '<p class="receipt">Delivered</p><div class="reply"><p class="bubble in typing" aria-hidden="true"><span></span><span></span><span></span></p>' +
-             '<p class="bubble in said-back">Oh, darling. I’m crying. Calling you now.</p></div></div>' },
-      { app: 'Notes', icon: 'todo', label: 'Anása writes', where: 'On this iPhone · offline · nothing uploaded',
-        raw: 'okay so, buy milk, uh, book the dentist, and call the landlord',
-        marked: '<s>okay so,</s> buy milk, <s>uh,</s> book the dentist, and call the landlord',
-        out: '<div class="paper"><ul><li>Buy milk</li><li>Book the dentist</li><li>Call the landlord</li></ul></div>' },
-      { app: 'Mail', icon: 'mail', label: 'Anása writes', where: 'On this Mac · offline · nothing uploaded',
-        raw: 'hi Sam, thanks for the draft, um, I’ll send notes by Friday, actually Thursday, best, Emma',
-        marked: 'hi Sam, thanks for the draft, <s>um,</s> I’ll send notes by <s>Friday, actually</s> <span class="fix">Thursday</span>, best, Emma',
-        out: '<div class="paper"><p>Hi Sam,</p><p>Thanks for the draft. I’ll send notes by Thursday.</p><p>Best,<br>Emma</p></div>' },
+      { who: 'mom', app: 'Messages', icon: 'msg', chat: true, label: 'Anása writes, in your thread with Mom',
+        raw: 'um mom, I lost my job on Friday, I haven’t, uh, I haven’t told Dan yet and we can’t cover the mortgage in January',
+        marked: '<s>um</s> mom, I lost my job on Friday, <s>I haven’t, uh,</s> I haven’t told Dan yet and we can’t cover the mortgage in January',
+        out: '<div class="thread"><p class="bubble me">Mom, I lost my job on Friday. I haven’t told Dan yet, and we can’t cover the mortgage in January.</p><p class="receipt">Delivered</p></div>',
+        gives: 'Your job. Your money. What Dan doesn’t know.' },
+      { who: 'doctor', app: 'Mail', icon: 'mail', label: 'Anása writes, in an email to Dr. Patel',
+        raw: 'hi Dr. Patel, um, the lump is bigger than last month and I’m, I’m scared to tell my family, can I come in this week',
+        marked: 'hi Dr. Patel, <s>um,</s> the lump is bigger than last month and <s>I’m,</s> I’m scared to tell my family, can I come in this week',
+        out: '<div class="paper"><p>Hi Dr. Patel, the lump is bigger than last month, and I’m scared to tell my family. Can I come in this week?</p></div>',
+        gives: 'Your health. Your fear. Who hasn’t been told.' },
+      { who: 'partner', app: 'Messages', icon: 'msg', chat: true, label: 'Anása writes, in your thread with your partner',
+        raw: 'I don’t think we’re okay, um, I want to try counseling before we, before we tell the kids anything',
+        marked: 'I don’t think we’re okay, <s>um,</s> I want to try counseling <s>before we,</s> before we tell the kids anything',
+        out: '<div class="thread"><p class="bubble me">I don’t think we’re okay. I want to try counseling before we tell the kids anything.</p><p class="receipt">Delivered</p></div>',
+        gives: 'Your marriage. Your kids. What you haven’t said out loud.' },
     ];
     const said = document.getElementById('said'), out = document.getElementById('out');
     const written = document.getElementById('written'), stateText = document.getElementById('stateText');
-    const punch = document.getElementById('mum'), outLabel = document.getElementById('outLabel');
-    const appName = document.getElementById('appName'), appIcon = document.getElementById('appIcon'), where = document.getElementById('where');
+    const punch = document.getElementById('mom'), outLabel = document.getElementById('outLabel');
+    const whos = punch ? [...punch.querySelectorAll('.who')] : [];
+    const appName = document.getElementById('appName'), appIcon = document.getElementById('appIcon');
+    const gives = document.getElementById('gives');
     const tabs = [...demo.querySelectorAll('.tabs button')], pauseBtn = document.getElementById('pause'), pauseIcon = document.getElementById('pauseIcon');
     const segs = [...demo.querySelectorAll('.demo-progress b')];
     let scene = 0, run = 0, paused = reduce.matches;
@@ -144,17 +165,15 @@
     const ghost = document.getElementById('ghost');
     ghost.textContent = SCENES.reduce((a, s) => s.raw.length > a.length ? s.raw : a, '') + ' w';
     written.innerHTML = SCENES.map(s => '<div>' + s.out + '</div>').join('');
-    const outs = [...written.children];
-    const thread = written.querySelector('.thread');
-    const step = n => { if (thread) thread.dataset.step = String(n); };
+    gives.innerHTML = SCENES.map(s => '<p class="lead">' + s.gives + '</p>').join('');
+    const outs = [...written.children], giveLines = [...gives.children];
     const showOut = i => outs.forEach((o, j) => o.classList.toggle('on', j === i));
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     // Word timing is fixed (not random), so each scene's length is known
     // and the timeline segment fills in step with it.
     const wordMs = w => 140 + Math.min(w.length, 8) * 9;
-    const T = { lead: 500, mumRead: 1100, settle: 450, write: 700, typing: 1400, reply: 1500, hold: 4200, mumHold: 3600 };
-    const length = s => (s.mum ? T.mumRead : 0) + T.lead + s.raw.split(' ').reduce((a, w) => a + wordMs(w), 0) +
-      T.settle + T.write + (s.mum ? T.typing + T.reply + T.mumHold : T.hold);
+    const T = { lead: 500, settle: 450, write: 700, hold: 5200 };
+    const length = s => T.lead + s.raw.split(' ').reduce((a, w) => a + wordMs(w), 0) + T.settle + T.write + T.hold;
     const progress = (i, ms) => segs.forEach((b, j) => {
       b.style.transition = 'none';
       b.style.transform = `scaleX(${j < i || (j === i && !ms) ? 1 : 0})`;
@@ -163,27 +182,23 @@
 
     const frameOf = i => {
       const s = SCENES[i];
-      appName.textContent = s.app; appIcon.innerHTML = ICONS[s.icon]; where.textContent = s.where; outLabel.textContent = s.label;
-      demo.classList.toggle('chat', !!s.mum);
+      appName.textContent = s.app; appIcon.innerHTML = ICONS[s.icon]; outLabel.textContent = s.label;
+      demo.classList.toggle('chat', !!s.chat);
+      whos.forEach(w => { w.textContent = s.who; });
+      giveLines.forEach((g, j) => g.classList.toggle('on', j === i));
       tabs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
       if (punch) punch.classList.remove('hit');
     };
     const showFinal = i => {
       const s = SCENES[i]; frameOf(i); progress(i, 0);
-      listening = false; demo.classList.remove('listening'); stateText.textContent = s.mum ? 'Sent' : 'Written';
-      said.innerHTML = s.marked; showOut(i); step(3); out.classList.add('show');
+      listening = false; demo.classList.remove('listening'); stateText.textContent = s.chat ? 'Sent' : 'Written';
+      said.innerHTML = s.marked; showOut(i); out.classList.add('show');
     };
     async function play(i, token) {
       const s = SCENES[i];
       frameOf(i); progress(i, length(s));
       listening = false; demo.classList.remove('listening'); said.innerHTML = '';
-      if (s.mum) {
-        // Mum's question is on screen first, then you answer her.
-        step(0); showOut(i); out.classList.add('show'); stateText.textContent = 'New message';
-        await sleep(T.mumRead); if (token !== run) return;
-      } else {
-        out.classList.remove('show');
-      }
+      out.classList.remove('show');
       listening = true; demo.classList.add('listening'); stateText.textContent = 'Listening';
       said.innerHTML = '<span class="caret"></span>'; loop();
       await sleep(T.lead); if (token !== run) return;
@@ -198,21 +213,13 @@
       said.innerHTML = s.marked;
       await sleep(T.write); if (token !== run) return;
       showOut(i); out.classList.add('show');
-      if (s.mum) {
-        step(1); stateText.textContent = 'Sent';
-        await sleep(T.typing); if (token !== run) return;
-        step(2);
-        await sleep(T.reply); if (token !== run) return;
-        step(3); if (punch) punch.classList.add('hit');
-        await sleep(T.mumHold); if (token !== run) return;
-      } else {
-        stateText.textContent = 'Written';
-        await sleep(T.hold); if (token !== run) return;
-      }
+      stateText.textContent = s.chat ? 'Sent' : 'Written';
+      if (punch) punch.classList.add('hit');
+      await sleep(T.hold); if (token !== run) return;
       scene = (i + 1) % SCENES.length; play(scene, token);
     }
-    // Nothing plays until the demo is on screen (and the mum line has had
-    // its moment); until then it shows the finished Mum thread.
+    // Nothing plays until the demo is on screen; until then it shows the
+    // finished Mom scene.
     let seen = !('IntersectionObserver' in window);
     const start = i => { scene = i; run++; if (paused || !seen) showFinal(i); else play(i, run); };
     tabs.forEach((b, j) => b.addEventListener('click', () => { seen = true; start(j); }));
@@ -246,7 +253,7 @@
       outs.forEach((o, j) => o.classList.toggle('on', j === i));
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => pick(i)));
-    pick(0);
+    pick(Math.max(0, buttons.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
   }
 
   loop();

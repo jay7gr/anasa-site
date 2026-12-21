@@ -8,14 +8,21 @@ hairline border (#E7E3DA), ink text (#191817), graphite secondary text
 buttons, no shadows, gradients or drawings. Headlines use Apple's New York
 serif (`ui-serif`), with Newsreader from Google Fonts as the web fallback;
 text uses SF Pro, with Inter as the web fallback. There are no external
-scripts and no network calls. The site is always light, whatever the
-visitor's system says (founder, 21 Dec 2026: no dark mode): one palette,
-`color-scheme: light` and one theme colour, #FAF8F4.
+scripts and no network calls. The site is light by default and never
+follows the visitor's system setting: `<meta name="color-scheme"
+content="light">` and theme colour #FAF8F4. A Light/Dark pill in the top bar
+(founder, 21 Dec 2026; in the open menu below 600 px) sets
+`data-theme="dark"` on `<html>` and keeps the choice in localStorage
+(`anasa-theme`); a tiny script in `<head>` applies it before the first
+paint and sets the theme colour to #141413. The dark palette (the earlier
+design's: page #141413, cards #1F1E1D, text #F1EFE9, secondary #B0AEA5,
+waves #8DB8E0 / #9CC3E6) lives only under `:root[data-theme="dark"]`.
 
 | Page | Content |
 |------|---------|
-| `index.html` (Home) | Paper and Ink hero (21 Dec 2026): "Voice keyboard for iPhone, iPad and Mac", "Most AI keyboards send your voice to a server. Anása never does.", "Your keyboard knows everything about you. Ours keeps it to itself.", the sub-line (both in one text style), Get it for iPhone / Get it for Mac (`download.html#iphone` / `#mac`) and "Free for 2,500 words a week. Pro is $19.99 once.", beside the "You said / Anása wrote, in Email mode" card; four facts; "Relationships are private." and the mum line (`h2.punch#mum`) beside the demo (Mum, To-do, Email, with a timeline bar; still with reduced motion); three steps, everyday cards, "Local = safe.", "Pay once. Keep it." (Free and Pro), closing call to action. The title, og:title and twitter:title are the headline itself (`META_LINE`); the descriptions go on from it. "Dictation without the cloud." is retired. |
-| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the four modes (Casual · Email · To-do · Formal, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (`<!--site:compare-private-->`: cloud apps and built-in, each column naming its apps; the note names the other on-device apps and links the full table); the 21 languages, each cleaned up by the Anása Model |
+| `index.html` (Home) | Paper and Ink hero (21 Dec 2026): "Voice keyboard for iPhone, iPad and Mac", "Most AI keyboards send your voice to a server. Anása never does.", "Your keyboard knows everything about you. Ours keeps it to itself.", the sub-line (both in one text style), Get it for iPhone / Get it for Mac (`download.html#iphone` / `#mac`) and "Free for 2,500 words a week. Pro is $19.99 once.", beside the "You said / Anása wrote, in Email mode" card that ends "On this iPhone · offline · nothing uploaded"; then `section#private` (founder, 21 Dec 2026): "Relationships are private." and the mom line (`h2.punch#mom`, naming whoever the tab is for) beside the demo of three private messages (Mom, Doctor, Partner, each with "What that one message gives away", a timeline bar, still with reduced motion), then the flow ("Turn on airplane mode. It still works.": a cloud keyboard's lane with the server outside the phone, Anása's lane with every step on it, and "See who does" to `compare.html`); four facts; three steps; "Made for the things you write most." with the modes switcher (`#modes`: Casual, Email, To-do, Formal); "Pay once. Keep it." (Free and Pro, plus a third tier from the `pf-home-*` blocks while the codes plan is on sale), closing call to action. "Local = safe." left Home on 21 Dec 2026 (the flow says it; How it works keeps it). The title, og:title and twitter:title are the headline itself (`META_LINE`); the descriptions go on from it. "Dictation without the cloud." is retired. The site says "mom", never the British spelling (--check). |
+| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the four modes (Casual · Email · To-do · Formal, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Most others need the cloud." (Side by side: kicker, heading and lead, then "See the full comparison" to `compare.html#cloud`); the 21 languages, each cleaned up by the Anása Model |
+| `compare.html` | "How Anása compares.": "Most others need the cloud." (`#cloud`, the short table) and "What you get, next to the rest." (`#full`, the full table), both generated; "Compare" in the menu and footer |
 | `privacy.html` | The privacy policy (plain English, effective 21 December 2026: the day its current wording is published; when what it says changes, change both "Effective date" lines on the page and this date together, a test compares them). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#counts` describes the anonymous daily count; `#referrals` now only says the referral offer has ended (17 Dec 2026). |
 | `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase tied to the Apple ID (stays unlocked, works offline; apart from a serious breach of the terms, only Apple can take it back), `#stop`: if we stop, the copy keeps working as far as Apple's rules allow, with no obligation to update, support or keep it available and no liability to the extent the law allows, consumer rights unaffected (founder, 18 Dec 2026), no warranty, contact |
 | `pricing.html` | "iPhone, iPad and Mac: 2,500 free words a week, then a one-off 19.99 for unlimited on all three." (founder, 18 Dec 2026: the Mac is bundled with the iPhone purchase); one Free and one Pro card, both for iPhone, iPad and Mac; pricing questions. The price's currency symbol is picked in the browser (`[data-price]`, see `site.js`) |
@@ -61,19 +68,20 @@ display heading or an upper-case kicker, the name without its accent
 ("Anasa" as a word in text, titles, meta tags, labels or alt text; the
 domain and URLs stay ASCII), when the Paper and Ink design slips (a page
 without the Newsreader and Inter fonts, without `color-scheme: light` or
-with more than the one #FAF8F4 theme colour; a dark-mode rule anywhere
-(`prefers-color-scheme`, a dark colour scheme, `data-theme`); Caprasimo,
-Figtree or a cream colour anywhere; an `<!--ill:...-->` drawing; `site.css`
-without the ivory, ink and Aegean tokens, with a second palette, or with a
-drop shadow), when the Home headline is not "Most AI keyboards send
+with more than the one #FAF8F4 theme colour in the HTML; a rule that
+follows the system's dark setting (`prefers-color-scheme`); dark colours
+outside `:root[data-theme="dark"]`; a page without the Light/Dark pill or
+the no-flash head script; Caprasimo, Figtree or a cream colour anywhere; an
+`<!--ill:...-->` drawing; `site.css` without the ivory, ink and Aegean
+tokens, with a second light palette, or with a drop shadow), when the Home headline is not "Most AI keyboards send
 your voice to a server. Anása never does." under "Voice keyboard for
 iPhone, iPad and Mac", beside the "You said / Anása wrote" card, or when any
 founder statement is missing: Relationships are private. · What
-you say to your mum stays with your mum. (h2.punch#mum straight after
-"Relationships are private." and before figure#demo, never inside it;
-the demo opens on the Mum thread) · Local = safe. · Works on a
+you say to your mom stays with your mom. (h2.punch#mom straight after
+"Relationships are private." in section#private, above the facts strip,
+beside the Mom / Doctor / Partner demo, then the two-lane flow) · Local = safe. · Works on a
 plane. · Never trains on you · Small app. Big ears. · See what it fixed ·
-Changes its mind with you · Say it. Keep it. · Everyone else needs the cloud.
+Changes its mind with you · Say it. Keep it. · Most others need the cloud.
 
 To add a page: create it with the same markers as the others, add it to
 `NAV` or `PAGES` in the script, then run it.
@@ -218,13 +226,21 @@ mode (`RETIRED_MODES`).
   `[data-price]` (the HTML says $19.99); metadata says $19.99 only.
   `--check` fails on a bare price or a currency list.
 - The pricing page (18 Dec 2026): plan cards (Free, Pro once; both iPhone, iPad and Mac), the
-  full feature table, then the side-by-side comparison, generated into
-  `<!--site:compare-->` by `build-site.py`. It compares Anása with groups of
+  full feature table, then the Side by side section ("What you get, next to
+  the rest.") linking to `compare.html#full`.
+- The compare page (21 Dec 2026, "Compare" in the menu after How it works):
+  "How Anása compares.", then "Most others need the cloud." with the
+  short table (`<!--site:compare-private-->`) and "What you get, next to the
+  rest." with the full one (`<!--site:compare-->`), generated by
+  `build-site.py`; the tables are on no other page. It is about the iPhone
+  and iPad keyboard: the Apple column is "Built-in iPhone keyboard", and no
+  row or cell names another platform. The row "What it costs over 2 years"
+  waits for verified prices (`COST_ROW`, a marked TODO in `build-site.py`;
+  `--check` warns until it is set). It compares Anása with groups of
   apps (cloud, other on-device, built-in), and each group names the apps it
   stands for (founder, 18 Dec 2026: "names the cloud apps and the non-cloud
   apps in the comparison"): in the column header and, linked to each app's
-  own site, in the note. The same data fills the How it works table
-  (`<!--site:compare-private-->`) and the FAQ answer on the FAQ and pricing
+  own site, in the note. The same data fills the FAQ answer on the FAQ and pricing
   pages (`<!--site:compare-names-->`). A company name anywhere else fails
   `--check`.
 - `build-site.py --check` fails on any other price, on subscription or
@@ -241,12 +257,19 @@ mode (`RETIRED_MODES`).
   to a server by default. Willow has an optional offline mode on Mac and
   iPhone and Aqua Voice says offline varies, hence "On their servers, by
   default" and "Mostly not" offline. Account "Usually"; removes um "Yes, on their servers" (all four do).
-- Other on-device apps (Superwhisper, MacWhisper, VoiceInk): no longer
-  Mac-only (Superwhisper and VoiceInk have iPhone keyboards and also offer
-  cloud models), hence "Some" for the keyboard and "some offer cloud models
-  too"; clean-up "Most do, with an AI model you pick".
+- Other on-device keyboards (Superwhisper, VoiceInk; research 21 Dec 2026):
+  both have iPhone keyboards (Superwhisper on iPhone only) and also offer
+  cloud models, hence "Yes (Superwhisper: iPhone only)" for the keyboard
+  and "some offer cloud models too"; clean-up "Not documented for the
+  keyboard". MacWhisper is left out: its iPhone app has no keyboard.
 - Built-in dictation (Apple Dictation): on-device or Apple's servers depends
-  on device, language and settings; "Not as a rule" for filler clean-up.
+  on device, language and settings; "Not documented by Apple" for filler
+  clean-up.
+- "What it costs over 2 years" and "Free plan" follow "Price" (COST_ROW,
+  FREE_ROW): US App Store yearly plans in USD, checked 21 Dec 2026. Only
+  Anása's price is in `[data-price]`; other apps' prices are plain text,
+  and the note's sources line sits in `<span data-who="Others">`, which the
+  price rules skip like other apps' cells.
 - The note keeps "As of December 2026", tells people to check each app's own
   site, and says names and trademarks belong to their owners.
 
