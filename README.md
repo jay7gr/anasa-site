@@ -14,7 +14,7 @@ visitor's system says (founder, 21 Dec 2026: no dark mode): one palette,
 
 | Page | Content |
 |------|---------|
-| `index.html` (Home) | Paper and Ink hero (21 Dec 2026): "Voice keyboard for iPhone, iPad and Mac", "Most AI keyboards send your voice to a server. Anása never does.", the sub-line, Get it for iPhone / Get it for Mac (`download.html#iphone` / `#mac`) and "Free for 2,500 words a week. Pro is $19.99 once.", beside the "You said / Anása wrote, in Email mode" card; four facts; "Relationships are private." and the mum line (`h2.punch#mum`) beside the demo (Mum, To-do, Email, with a timeline bar; still with reduced motion); three steps, everyday cards, "Local = safe.", "Pay once. Keep it." (Free and Pro), closing call to action. The title and meta tags still say "Dictation without the cloud." |
+| `index.html` (Home) | Paper and Ink hero (21 Dec 2026): "Voice keyboard for iPhone, iPad and Mac", "Most AI keyboards send your voice to a server. Anása never does.", "Your keyboard knows everything about you. Ours keeps it to itself." (serif deck), "What you tell your lawyer, your doctor or your partner is written out on your iPhone or Mac, and stays there.", the sub-line, Get it for iPhone / Get it for Mac (`download.html#iphone` / `#mac`) and "Free for 2,500 words a week. Pro is $19.99 once.", beside the "You said / Anása wrote, in Email mode" card; four facts; "Relationships are private." and the mum line (`h2.punch#mum`) beside the demo (Mum, To-do, Email, with a timeline bar; still with reduced motion); three steps, everyday cards, "Local = safe.", "Pay once. Keep it." (Free and Pro), closing call to action. The title, og:title and twitter:title are the headline itself (`META_LINE`); the descriptions go on from it. "Dictation without the cloud." is retired. |
 | `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the four modes (Casual · Email · To-do · Formal, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (`<!--site:compare-private-->`: cloud apps and built-in, each column naming its apps; the note names the other on-device apps and links the full table); the 21 languages, each cleaned up by the Anása Model |
 | `privacy.html` | The privacy policy (plain English, effective 21 December 2026: the day its current wording is published; when what it says changes, change both "Effective date" lines on the page and this date together, a test compares them). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#counts` describes the anonymous daily count; `#referrals` now only says the referral offer has ended (17 Dec 2026). |
 | `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase tied to the Apple ID (stays unlocked, works offline; apart from a serious breach of the terms, only Apple can take it back), `#stop`: if we stop, the copy keeps working as far as Apple's rules allow, with no obligation to update, support or keep it available and no liability to the extent the law allows, consumer rights unaffected (founder, 18 Dec 2026), no warranty, contact |
@@ -128,10 +128,13 @@ The `<!--ill:...-->` markers were removed with them.
 ## Share image and icons
 
 `Scripts/design/build-social-images.py` (Pillow) writes
-`assets/img/og-image.png` (1200 × 630: the wave mark, "Anása" in Figtree,
-"Dictation without the cloud."), `apple-touch-icon.png` (180 × 180) and
-`favicon-32.png` / `favicon-16.png` from `Resources/AppIcon-1024.png`. The
-inline SVG favicon stays as well.
+`assets/img/og-image.png` (1200 × 630, Paper and Ink: ivory ground, the wave
+mark in Aegean and the serif wordmark, the Home headline in ink, "anasa.si"
+in graphite; the serif is Newsreader, `Scripts/design/fonts`, SIL OFL),
+`apple-touch-icon.png` (180 × 180, the app icon: #9CC3E6 waves on a navy
+#16324F square) and `favicon-32.png` / `favicon-16.png` (the same colours on
+a rounded tile, the mark larger and its stroke heavier so the waves stay
+apart at tab size). The inline SVG favicon draws the 16 px tile.
 
 ## Checks
 
