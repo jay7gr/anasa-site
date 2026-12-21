@@ -4,9 +4,8 @@
 <!--site:head-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF8F4">
 <meta property="og:site_name" content="Anása">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anasa.si/how-it-works.html">
@@ -33,7 +32,7 @@
 <script src="assets/site.js" defer></script>
 <!--/site:head-->
 <title>How Anása works: voice to clean text on iPhone, iPad and Mac</title>
-<meta name="description" content="Hold the wave on the Anása keyboard, or hold Right ⌘ on a Mac. Speak, and clean text lands where you were typing. Five modes: Casual, Email, To-do, Formal and Firm, or Exact, word for word.">
+<meta name="description" content="Hold the wave on the Anása keyboard, or hold Right ⌘ on a Mac. Speak, and clean text lands where you were typing. Four modes: Casual, Email, To-do and Formal, or Exact, word for word.">
 <meta property="og:title" content="How Anása works">
 <meta property="og:description" content="Speak, and clean text lands where you were typing. Switch the mode afterwards and it rewrites the text in place.">
 </head>
@@ -100,7 +99,7 @@
 <section class="sec" aria-labelledby="modes-title">
   <div class="wrap modes">
     <div class="reveal">
-      <div class="kicker">Five modes</div>
+      <div class="kicker">Four modes</div>
       <h2 id="modes-title">Same words. The right shape.</h2>
       <p class="lead">Pick how the text should come out. Change your mind straight after you dictate and Anása rewrites the same text in place. You never say it twice.</p>
       <ul class="mode-list">
@@ -108,14 +107,13 @@
         <li><b>Email</b><span>Greeting, paragraphs and a sign-off, from what you said.</span></li>
         <li><b>To-do</b><span>The things to do, one per line. The rest stays as you said it.</span></li>
         <li><b>Formal</b><span>Full sentences for the landlord, the bank or the office.</span></li>
-        <li><b>Firm</b><span>Clear and polite, and it stands its ground. Every fact stays.</span></li>
       </ul>
       <p class="note"><b>Want it word for word?</b> Choose Exact: your words as you said them, with punctuation and capitals.</p>
       <p class="note"><b>Typed it instead?</b> The modes work on text you typed too. Pick one and Anása rewrites what is in the box.</p>
     </div>
 
     <figure class="mode-card reveal" id="modes" aria-labelledby="modes-caption" style="margin:0">
-      <figcaption id="modes-caption" class="sr-only">An example for each of the five modes: what you said, and what Anása writes.</figcaption>
+      <figcaption id="modes-caption" class="sr-only">An example for each of the four modes: what you said, and what Anása writes.</figcaption>
       <div class="mode-out" aria-live="polite">
         <div>
           <div class="voice" style="margin:0 0 14px"><div class="voice-label"><span>You said</span></div><p class="raw"><s>um</s> can we move lunch to <s>Friday no</s> <span class="fix">Thursday</span></p></div>
@@ -137,11 +135,6 @@
           <div class="mode-name">Formal</div>
           <div class="paper"><p>I cannot make Friday, but I will be there on Thursday.</p></div>
         </div>
-        <div>
-          <div class="voice" style="margin:0 0 14px"><div class="voice-label"><span>You said</span></div><p class="raw">sorry to bother you again but the boiler is still broken, I was wondering if you could maybe fix it by Friday</p></div>
-          <div class="mode-name">Firm</div>
-          <div class="paper"><p>The boiler is still broken. Could you fix it by Friday?</p></div>
-        </div>
       </div>
       <div class="mode-bar">
         <div class="tabs" role="group" aria-label="Modes">
@@ -149,7 +142,6 @@
           <button type="button" aria-pressed="false">Email</button>
           <button type="button" aria-pressed="false">To-do</button>
           <button type="button" aria-pressed="false">Formal</button>
-          <button type="button" aria-pressed="false">Firm</button>
         </div>
       </div>
     </figure>

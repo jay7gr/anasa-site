@@ -2,9 +2,10 @@
    Paper and Ink (founder-approved, 21 Dec 2026): an ivory page, white cards
    with a hairline border, near-black ink, a serif voice for headlines, and
    one deep Aegean blue for links and the wave mark. Flat: no shadows, no
-   gradients, no drawings. Light and dark follow the visitor's system. */
+   gradients, no drawings. Light only, whatever the visitor's system says
+   (founder, 21 Dec 2026: no dark mode). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --ground: #FAF8F4;      /* ivory page */
   --panel: #FFFFFF;       /* paper: cards, lists */
   --raised: #FFFFFF;
@@ -27,27 +28,6 @@
   --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
   --display: var(--serif);
   --header-h: 68px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #141413;
-    --panel: #1F1E1D;
-    --raised: #1F1E1D;
-    --inset: #191918;
-    --line: #34322F;
-    --line-strong: #46433F;
-    --ink: #F1EFE9;
-    --ink-2: #B0AEA5;
-    --hint: #B0AEA5;
-    --accent: #8DB8E0;
-    --accent-text: #8DB8E0;
-    --accent-hover: #B4D2EE;
-    --accent-soft: rgba(141, 184, 224, 0.10);
-    --on-accent: #141413;
-    --btn: #F1EFE9;
-    --on-btn: #141413;
-    --strike: #8E8B83;
-  }
 }
 
 /* Base. Text sizes are in rem so the reader's own browser text size applies. */
@@ -367,7 +347,7 @@ kbd { font: 600 0.9em/1 var(--body); padding: 3px 7px; border-radius: 6px; backg
 .mode-card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 20px; min-width: 0; }
 .mode-card .raw { margin-top: 8px; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); }
 .mode-out { margin-top: 0; display: grid; }
-/* All five are laid out in one cell, so the card keeps the height of the
+/* All four are laid out in one cell, so the card keeps the height of the
    longest and never jumps when the mode changes. */
 .js .mode-out > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
 .js .mode-out > div.on { visibility: visible; opacity: 1; animation: rise .3s ease; }

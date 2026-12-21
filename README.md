@@ -8,14 +8,14 @@ hairline border (#E7E3DA), ink text (#191817), graphite secondary text
 buttons, no shadows, gradients or drawings. Headlines use Apple's New York
 serif (`ui-serif`), with Newsreader from Google Fonts as the web fallback;
 text uses SF Pro, with Inter as the web fallback. There are no external
-scripts and no network calls. Light and dark follow the visitor's system
-(`prefers-color-scheme`; dark: page #141413, cards #1F1E1D, text #F1EFE9,
-blue #8DB8E0).
+scripts and no network calls. The site is always light, whatever the
+visitor's system says (founder, 21 Dec 2026: no dark mode): one palette,
+`color-scheme: light` and one theme colour, #FAF8F4.
 
 | Page | Content |
 |------|---------|
 | `index.html` (Home) | Paper and Ink hero (21 Dec 2026): "Voice keyboard for iPhone, iPad and Mac", "Most AI keyboards send your voice to a server. Anása never does.", the sub-line, Get it for iPhone / Get it for Mac (`download.html#iphone` / `#mac`) and "Free for 2,500 words a week. Pro is $19.99 once.", beside the "You said / Anása wrote, in Email mode" card; four facts; "Relationships are private." and the mum line (`h2.punch#mum`) beside the demo (Mum, To-do, Email, with a timeline bar; still with reduced motion); three steps, everyday cards, "Local = safe.", "Pay once. Keep it." (Free and Pro), closing call to action. The title and meta tags still say "Dictation without the cloud." |
-| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the five modes (Casual · Email · To-do · Formal · Firm, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (`<!--site:compare-private-->`: cloud apps and built-in, each column naming its apps; the note names the other on-device apps and links the full table); the 21 languages, each cleaned up by the Anása Model |
+| `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the four modes (Casual · Email · To-do · Formal, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (`<!--site:compare-private-->`: cloud apps and built-in, each column naming its apps; the note names the other on-device apps and links the full table); the 21 languages, each cleaned up by the Anása Model |
 | `privacy.html` | The privacy policy (plain English, effective 21 December 2026: the day its current wording is published; when what it says changes, change both "Effective date" lines on the page and this date together, a test compares them). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#counts` describes the anonymous daily count; `#referrals` now only says the referral offer has ended (17 Dec 2026). |
 | `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase tied to the Apple ID (stays unlocked, works offline; apart from a serious breach of the terms, only Apple can take it back), `#stop`: if we stop, the copy keeps working as far as Apple's rules allow, with no obligation to update, support or keep it available and no liability to the extent the law allows, consumer rights unaffected (founder, 18 Dec 2026), no warranty, contact |
 | `pricing.html` | "iPhone, iPad and Mac: 2,500 free words a week, then a one-off 19.99 for unlimited on all three." (founder, 18 Dec 2026: the Mac is bundled with the iPhone purchase); one Free and one Pro card, both for iPhone, iPad and Mac; pricing questions. The price's currency symbol is picked in the browser (`[data-price]`, see `site.js`) |
@@ -60,10 +60,12 @@ line (breathing and wellness wording included), the old "New" pill above the hea
 display heading or an upper-case kicker, the name without its accent
 ("Anasa" as a word in text, titles, meta tags, labels or alt text; the
 domain and URLs stay ASCII), when the Paper and Ink design slips (a page
-without the Newsreader and Inter fonts or with `color-scheme: light` only;
-Caprasimo, Figtree or a cream colour anywhere; an `<!--ill:...-->` drawing;
-`site.css` without the ivory, ink and Aegean tokens and the dark palette, or
-with a drop shadow), when the Home headline is not "Most AI keyboards send
+without the Newsreader and Inter fonts, without `color-scheme: light` or
+with more than the one #FAF8F4 theme colour; a dark-mode rule anywhere
+(`prefers-color-scheme`, a dark colour scheme, `data-theme`); Caprasimo,
+Figtree or a cream colour anywhere; an `<!--ill:...-->` drawing; `site.css`
+without the ivory, ink and Aegean tokens, with a second palette, or with a
+drop shadow), when the Home headline is not "Most AI keyboards send
 your voice to a server. Anása never does." under "Voice keyboard for
 iPhone, iPad and Mac", beside the "You said / Anása wrote" card, or when any
 founder statement is missing: Relationships are private. · What
@@ -162,9 +164,12 @@ with reduced motion, and the phone menu is a real button with
 Every line below is a statement on the site, checked against the code on
 14 December 2026 (copy audit). Re-check on launch day and change the page
 if one is no longer true. `build-site.py --check` bans the audit's removed
-claims (`BANNED_COPY`): "Better hearing", competitor names outside the comparison blocks, "Four modes",
+claims (`BANNED_COPY`): "Better hearing", competitor names outside the comparison blocks,
 "stored by us", "Links go live", "Planned prices", "plan check", the old
-screenshots and the old name.
+screenshots and the old name. It also fails unless the modes the site lists
+are exactly the app's (`MODES`, read against `DictationMode.swift`), counted
+right, and if any page, `site.js`, `site.css` or this file names a retired
+mode (`RETIRED_MODES`).
 
 ### Product
 
@@ -180,8 +185,8 @@ screenshots and the old name.
 - Works offline after the one-time model download (Wi-Fi by default).
 - No account. Pro is bought and restored with the Apple ID.
 - Fillers removed, corrections resolved; History shows what was removed.
-- Five modes (`DictationMode`): Casual, Email, To-do, Formal, Firm, plus
-  Exact (`DictationChoice.exact`). The How it works demo shows all five.
+- Four modes (`DictationMode`): Casual, Email, To-do, Formal, plus
+  Exact (`DictationChoice.exact`). The How it works demo shows all four.
 - iPhone keyboard: tap the wave; when the mic is off Anása opens to turn it
   on (`KeyboardAppOpener`), back to the app, talk, tap the tick; with the mic
   on, hold the wave and let go (docs/APP-REVIEW-NOTES.md test steps).
