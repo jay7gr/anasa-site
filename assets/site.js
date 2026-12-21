@@ -136,20 +136,20 @@
     };
     const SCENES = [
       { who: 'mom', app: 'Messages', icon: 'msg', chat: true, label: 'Anása writes, in your thread with Mom',
-        raw: 'um mom, I lost my job on Friday, I haven’t, uh, I haven’t told Dan yet and we can’t cover the mortgage in January',
-        marked: '<s>um</s> mom, I lost my job on Friday, <s>I haven’t, uh,</s> I haven’t told Dan yet and we can’t cover the mortgage in January',
-        out: '<div class="thread"><p class="bubble me">Mom, I lost my job on Friday. I haven’t told Dan yet, and we can’t cover the mortgage in January.</p><p class="receipt">Delivered</p></div>',
-        gives: 'You lost your job, money is tight, and Dan doesn’t know yet.' },
+        raw: 'um mom, don’t tell anyone yet but I’m, uh, I’m proposing to Emma on Saturday, I’m so nervous I’ve already lost the ring twice',
+        marked: '<s>um</s> mom, don’t tell anyone yet but <s>I’m, uh,</s> I’m proposing to Emma on Saturday, I’m so nervous I’ve already lost the ring twice',
+        out: '<div class="thread"><p class="bubble me">Mom, don’t tell anyone yet, but I’m proposing to Emma on Saturday. I’m so nervous I’ve already lost the ring twice.</p><p class="receipt">Delivered</p></div>',
+        gives: 'You’re proposing on Saturday, and Emma has no idea.' },
       { who: 'doctor', app: 'Mail', icon: 'mail', label: 'Anása writes, in an email to Dr. Patel',
-        raw: 'hi Dr. Patel, um, the lump is bigger than last month and I’m, I’m scared to tell my family, can I come in this week',
-        marked: 'hi Dr. Patel, <s>um,</s> the lump is bigger than last month and <s>I’m,</s> I’m scared to tell my family, can I come in this week',
-        out: '<div class="paper"><p>Hi Dr. Patel, the lump is bigger than last month, and I’m scared to tell my family. Can I come in this week?</p></div>',
-        gives: 'You found a lump, you’re scared, and your family doesn’t know.' },
+        raw: 'hi Dr. Patel, um, I hurt my back doing, doing a dance video in the kitchen, can I come in this week, and if anyone asks it was skiing',
+        marked: 'hi Dr. Patel, <s>um,</s> I hurt my back <s>doing,</s> doing a dance video in the kitchen, can I come in this week, and if anyone asks it was skiing',
+        out: '<div class="paper"><p>Hi Dr. Patel, I hurt my back doing a dance video in the kitchen. Can I come in this week? And if anyone asks, it was skiing.</p></div>',
+        gives: 'It definitely wasn’t skiing.' },
       { who: 'partner', app: 'Messages', icon: 'msg', chat: true, label: 'Anása writes, in your thread with your partner',
-        raw: 'I don’t think we’re okay, um, I want to try counseling before we, before we tell the kids anything',
-        marked: 'I don’t think we’re okay, <s>um,</s> I want to try counseling <s>before we,</s> before we tell the kids anything',
-        out: '<div class="thread"><p class="bubble me">I don’t think we’re okay. I want to try counseling before we tell the kids anything.</p><p class="receipt">Delivered</p></div>',
-        gives: 'Your marriage is in trouble, and the kids don’t know yet.' },
+        raw: 'I said I was at the gym but, um, I was, I was getting a burger, okay, two burgers',
+        marked: 'I said I was at the gym but, <s>um, I was,</s> I was getting a burger, okay, two burgers',
+        out: '<div class="thread"><p class="bubble me">I said I was at the gym, but I was getting a burger. Okay, two burgers.</p><p class="receipt">Delivered</p></div>',
+        gives: 'You weren’t at the gym.' },
     ];
     const said = document.getElementById('said'), out = document.getElementById('out');
     const written = document.getElementById('written'), stateText = document.getElementById('stateText');
