@@ -4,8 +4,9 @@
 <!--site:head-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f5ead8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="Anása">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anasa.si/privacy.html">
@@ -20,12 +21,13 @@
 <link rel="canonical" href="https://anasa.si/privacy.html">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23f5ead8'/%3E%3Cg fill='none' stroke='%232874ad' stroke-width='4.6' stroke-linecap='round'%3E%3Cpath d='M8 16q7 -7 14 0t10 0'/%3E%3Cpath d='M8 25q9 -8 18 0t14 0'/%3E%3Cpath d='M8 34q6 -6 12 0t9 0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23FAF8F4'/%3E%3Cg fill='none' stroke='%231E4A73' stroke-width='3.6' stroke-linecap='round'%3E%3Cpath d='M8 16q7 -7 14 0t10 0'/%3E%3Cpath d='M8 25q9 -8 18 0t14 0'/%3E%3Cpath d='M8 34q6 -6 12 0t9 0'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Figtree for everything; Caprasimo for headlines (brand rule); Inter only
-     supplies Greek letters that Figtree lacks (the Greek examples). -->
-<link href="https://fonts.googleapis.com/css2?family=Caprasimo&amp;family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Paper and Ink: headlines in Apple's New York serif (ui-serif), with
+     Newsreader as the web fallback; text in SF Pro, with Inter as the web
+     fallback (Inter also covers the Greek examples). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/site.js" defer></script>
@@ -62,7 +64,7 @@
     <div class="kicker">Privacy</div>
     <h1 id="page-title">Privacy policy</h1>
     <p class="lead">Local = safe. Anása turns your voice into text on your own iPhone, iPad or Mac. This page says, in plain English, what stays on your device, the few things that go online, and why.</p>
-    <p class="fine">Effective date: 18 December 2026</p>
+    <p class="fine">Effective date: 21 December 2026</p>
     <ul class="jump" aria-label="Sections">
       <li><a href="#short">In short</a></li>
       <li><a href="#device">On your device</a></li>
@@ -81,7 +83,9 @@
       <li>Your voice is turned into text on your device, and the clean-up runs there too. We never receive your audio or the text you dictate.</li>
       <li>There is no account. We do not know your name, email address or Apple ID.</li>
       <li>No advertising, no tracking, and nothing you say is used to train anything. The apps send one small anonymous count a day (how many words, which language, iPhone or Mac, app version), never any text or audio; you can turn it off in Settings.</li>
+<!--site:pf-privacy-online-->
       <li>The apps go online only to download speech models (when you set up, add a language or an optional model, or when a model they need is missing), to check for Mac updates, for App Store purchases (handled by Apple), and to send the anonymous daily count unless you turn it off. Your device may also download Apple's own on-device speech files from Apple. Each is described below.</li>
+<!--/site:pf-privacy-online-->
     </ul>
 
     <h2 id="who">Who we are</h2>
@@ -106,7 +110,7 @@
       <li><strong>What it learns.</strong> Fixes it has learned from your corrections, your dictionary, snippets, styles, the people you add, and the words the keyboard learns as you type.</li>
       <li><strong>Contacts.</strong> On iPhone and iPad, only if you choose Import from Contacts: Anása shows the names, and only the ones you tick are saved to Your People. On the Mac, only if you turn on Shield's Protect names from Contacts: Shield reads your contacts' names (not numbers, emails or addresses) and holds them in memory so it can hide them. Nothing else from Contacts is kept.</li>
       <li><strong>Context.</strong> To fit the words to where you are typing, Anása looks at which app is in front and the text just before your cursor (on the Mac, through Accessibility). It is used for that dictation and not sent anywhere.</li>
-      <li><strong>Shield on the Mac.</strong> When an AI chat is in front, Shield swaps names, emails and other private details for stand-ins in what you dictate, paste or copy there. It holds the real values in memory for up to 24 hours so it can put them back, then drops them. Only your always-hide list is kept, in your Mac's Keychain (this Mac only, not synced). If you turn on Protect names from Contacts, it also hides your contacts' names (see Contacts above). Anása sends nothing; the chat service you use is its own.</li>
+      <li><strong>Shield on the Mac.</strong> Shield is on unless you turn it off in Anása's Settings. When an AI chat is in front, Shield swaps names, emails and other private details for stand-ins in what you dictate, paste or copy there. To do that, it reads the text on the clipboard when the chat comes to the front and each time the clipboard changes while it is there. It holds the real values in memory for up to 24 hours so it can put them back, then drops them. While it holds any, it also reads the text on the clipboard outside the chat, in any app, so it can put the real values back where its stand-ins appear. Text without them is not changed. When it holds none, it does not read what you copy outside an AI chat: it only notices that the clipboard changed. Mac versions released before this policy's effective date also read that text while Shield is on, to look for its stand-ins; update the Mac app to change that. Shield leaves files, images and anything a password manager marks as secret alone. What it reads from the clipboard stays in memory and is never written to disk, logged or sent. To tell whether a browser window is an AI chat, Shield reads the title and web address of the browser window in front (through Accessibility). They are used for that check only and not kept. Only your always-hide list is kept, in your Mac's Keychain (this Mac only, not synced). If you turn on Protect names from Contacts, it also hides your contacts' names (see Contacts above). Anása sends nothing; the chat service you use is its own.</li>
       <li><strong>Your free words.</strong> The weekly count of dictated words is a number kept on your device.</li>
       <li><strong>Diagnostic logs.</strong> Timings, lengths, counts and app names, never your words. They are deleted when you clear History. Export diagnostics makes a file that only leaves your device if you choose to share it.</li>
     </ul>
@@ -119,6 +123,9 @@
     <p>The Mac app downloaded from us checks for updates about once a day, using Sparkle, by reading an update list on github.com and downloading the update it names. It sends no system profile. GitHub sees your IP address.</p>
     <h3>App Store purchases</h3>
     <p>Pro is bought, restored and managed through Apple's App Store with your Apple ID. Apple handles payment; we never receive your name, email address or card. The app asks Apple which purchases your Apple ID owns so it can unlock Pro. Apple's privacy policy applies to the App Store. There are no purchases in the Mac app. To use Pro on your Mac, the iPhone or iPad app can share a small file you send yourself (AirDrop, Messages, Mail or Files): it holds Apple's signed record of the purchase (product, transaction number and dates, no name, email or card). The Mac app checks Apple's signature on the Mac itself and keeps the file there; it sends nothing to us.</p>
+<!--site:pf-privacy-->
+
+<!--/site:pf-privacy-->
     <h3 id="counts">Anonymous daily count</h3>
     <p>Your words never leave your device. Anása sends a small anonymous daily count (how many words, which language, iPhone or Mac, app version) so we know how many people use it. No text, no audio, no device ID, no account. Turn it off in Settings.</p>
     <ul>
@@ -128,8 +135,10 @@
       <li><strong>Where it goes.</strong> To our server at api.anasa.si, run on Cloudflare. The server adds the report to daily totals and drops it: it does not store your IP address or the report itself. No country and no location are kept, not even inside the totals. Like any connection, Cloudflare sees your IP address while the report is received, under its own privacy policy.</li>
       <li><strong>Turning it off.</strong> Settings › Share anonymous counts (iPhone and iPad), or Settings › Privacy on the Mac. Off means nothing is sent, and counts not sent yet are deleted at once.</li>
     </ul>
+<!--site:pf-privacy-referrals-->
     <h3 id="referrals">Referrals have ended</h3>
     <p>Until 17 December 2026, test versions of the iPhone and iPad app had a referral offer that could send a random code to our server at api.anasa.si. It has ended: the apps no longer send referral codes to that server (the same server now receives only the anonymous daily count above). If you used it and want any records kept for your code deleted, email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a> with the code.</p>
+<!--/site:pf-privacy-referrals-->
 
     <h3>When you contact us</h3>
     <p>If you email <a class="text-link" href="mailto:support@anasa.si">support@anasa.si</a>, we receive your email address and what you send, including a diagnostics file if you attach one. We use it only to answer you.</p>
@@ -150,7 +159,7 @@
       <li><strong>Microphone</strong>: to hear you when you dictate. On iPhone and iPad with iOS 26 or later, the keyboard uses this same permission, only while you dictate.</li>
       <li><strong>Contacts</strong> (optional): on iPhone and iPad only for Import from Contacts; on the Mac only if you turn on Shield's Protect names from Contacts, which reads your contacts' names (not numbers, emails or addresses) and holds them in memory so Shield can hide them.</li>
       <li><strong>Keyboard Full Access</strong> (iPhone and iPad): so the keyboard can record while you dictate (iOS 26 and later), so it and the Anása app on the same device can pass dictation requests, text you choose to restyle and the finished text between them, and for haptics. Nothing goes to the internet; typing works without it.</li>
-      <li><strong>Accessibility and Input Monitoring</strong> (Mac): to notice your dictation key and put the text at your cursor.</li>
+      <li><strong>Accessibility and Input Monitoring</strong> (Mac): to notice your dictation key and put the text at your cursor. While Shield is on, Accessibility is also used to read the title and web address of the browser window in front, to tell whether it is an AI chat.</li>
     </ul>
 
     <h2 id="children">Children</h2>
@@ -165,7 +174,7 @@
     <h2 id="changes">Changes to this policy</h2>
     <p>If what the apps do with data changes, we will update this page before the change ships and change the effective date at the top. Earlier versions are available on request.</p>
 
-    <p class="fine">Effective date: 18 December 2026. Also see the <a class="text-link" href="terms.html">Terms</a>.</p>
+    <p class="fine">Effective date: 21 December 2026. Also see the <a class="text-link" href="terms.html">Terms</a>.</p>
   </div>
 </section>
 

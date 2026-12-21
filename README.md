@@ -1,16 +1,22 @@
 # Anása website
 
 Seven static pages with a shared header and footer. No build step is needed
-to view them: open `site/index.html` from disk. Fonts come from Google Fonts
-(Figtree for text, Caprasimo for headlines, Inter only for Greek letters that
-Figtree lacks). There are no external scripts and no network calls. The site is always the cream
-theme.
+to view them: open `site/index.html` from disk. Design: Paper and Ink
+(founder-approved, 21 Dec 2026): an ivory page (#FAF8F4), white cards with a
+hairline border (#E7E3DA), ink text (#191817), graphite secondary text
+(#5E5A52) and one Aegean blue (#1E4A73) for links and the wave mark; solid ink
+buttons, no shadows, gradients or drawings. Headlines use Apple's New York
+serif (`ui-serif`), with Newsreader from Google Fonts as the web fallback;
+text uses SF Pro, with Inter as the web fallback. There are no external
+scripts and no network calls. Light and dark follow the visitor's system
+(`prefers-color-scheme`; dark: page #141413, cards #1F1E1D, text #F1EFE9,
+blue #8DB8E0).
 
 | Page | Content |
 |------|---------|
-| `index.html` (Home) | "F\*ck the cloud." (on the page only; the title and every meta, Open Graph and Twitter tag say "Dictation without the cloud.", founder, 13 Dec 2026) / "Relationships are private.", then the standalone punchline "What you say to your mum stays with your mum." in the headline face (`h2.punch#mum`: top right beside the headline on desktop, straight after "Relationships are private." on phones; always on screen, never inside the demo or on a timer; founder, 16 Dec 2026, 00:28) as the prelude to the animated demo below it. The demo is a short clip (Mum, To-do, Email, with a timeline bar) that starts when it scrolls into view and opens every loop on texting Mum: her question, your dictation, Anása's text sent, her reply; when she replies the punchline's accent lines get an underline. With reduced motion, or before it plays, it shows the finished Mum thread, still, proof strip, three steps, everyday cards, teasers ("Local = safe." and pricing), closing call to action |
+| `index.html` (Home) | Paper and Ink hero (21 Dec 2026): "Voice keyboard for iPhone, iPad and Mac", "Most AI keyboards send your voice to a server. Anása never does.", the sub-line, Get it for iPhone / Get it for Mac (`download.html#iphone` / `#mac`) and "Free for 2,500 words a week. Pro is $19.99 once.", beside the "You said / Anása wrote, in Email mode" card; four facts; "Relationships are private." and the mum line (`h2.punch#mum`) beside the demo (Mum, To-do, Email, with a timeline bar; still with reduced motion); three steps, everyday cards, "Local = safe.", "Pay once. Keep it." (Free and Pro), closing call to action. The title and meta tags still say "Dictation without the cloud." |
 | `how-it-works.html` | iPhone and iPad keyboard, Mac Right ⌘, the five modes (Casual · Email · To-do · Formal · Firm, plus Exact; switching mode rewrites the text in place, also on typed text), "Small app. Big ears.": See what it fixed, Changes its mind with you; `#private`: "Local = safe.", "Works on a plane.", "Never trains on you.", "Everyone else needs the cloud." comparison (`<!--site:compare-private-->`: cloud apps and built-in, each column naming its apps; the note names the other on-device apps and links the full table); the 21 languages, each cleaned up by the Anása Model |
-| `privacy.html` | The privacy policy (plain English, effective 14 December 2026). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#referrals` now only says the referral offer has ended (17 Dec 2026). |
+| `privacy.html` | The privacy policy (plain English, effective 21 December 2026: the day its current wording is published; when what it says changes, change both "Effective date" lines on the page and this date together, a test compares them). Linked from the apps (`Brand.privacyURL`, `LegalLinks.privacyPolicy`) and from App Store Connect: keep the URL. `#counts` describes the anonymous daily count; `#referrals` now only says the referral offer has ended (17 Dec 2026). |
 | `terms.html` | Terms: using the apps, Apple's standard EULA, free plan, Pro as a one-off App Store purchase tied to the Apple ID (stays unlocked, works offline; apart from a serious breach of the terms, only Apple can take it back), `#stop`: if we stop, the copy keeps working as far as Apple's rules allow, with no obligation to update, support or keep it available and no liability to the extent the law allows, consumer rights unaffected (founder, 18 Dec 2026), no warranty, contact |
 | `pricing.html` | "iPhone, iPad and Mac: 2,500 free words a week, then a one-off 19.99 for unlimited on all three." (founder, 18 Dec 2026: the Mac is bundled with the iPhone purchase); one Free and one Pro card, both for iPhone, iPad and Mac; pricing questions. The price's currency symbol is picked in the browser (`[data-price]`, see `site.js`) |
 | `faq.html` | Every question, grouped: Privacy, Using it, Plans |
@@ -53,8 +59,14 @@ Anása (ah-NAH-sah), “breath” in Greek. © 2026 missing from any page
 line (breathing and wellness wording included), the old "New" pill above the headline, the old styled name in a
 display heading or an upper-case kicker, the name without its accent
 ("Anasa" as a word in text, titles, meta tags, labels or alt text; the
-domain and URLs stay ASCII), or when any founder
-statement is missing: F\*ck the cloud. · Relationships are private. · What
+domain and URLs stay ASCII), when the Paper and Ink design slips (a page
+without the Newsreader and Inter fonts or with `color-scheme: light` only;
+Caprasimo, Figtree or a cream colour anywhere; an `<!--ill:...-->` drawing;
+`site.css` without the ivory, ink and Aegean tokens and the dark palette, or
+with a drop shadow), when the Home headline is not "Most AI keyboards send
+your voice to a server. Anása never does." under "Voice keyboard for
+iPhone, iPad and Mac", beside the "You said / Anása wrote" card, or when any
+founder statement is missing: Relationships are private. · What
 you say to your mum stays with your mum. (h2.punch#mum straight after
 "Relationships are private." and before figure#demo, never inside it;
 the demo opens on the Mum thread) · Local = safe. · Works on a
@@ -62,19 +74,13 @@ plane. · Never trains on you · Small app. Big ears. · See what it fixed ·
 Changes its mind with you · Say it. Keep it. · Everyone else needs the cloud.
 
 To add a page: create it with the same markers as the others, add it to
-`NAV` or `PAGES` in the script, then run both scripts.
+`NAV` or `PAGES` in the script, then run it.
 
 ## Drawings
 
-The 16 brand drawings (`design/illustrations/`) are pasted in as inline SVG
-between `<!--ill:name|alt text-->` and `<!--/ill-->` markers, on any page.
-Leave the alt text empty (`<!--ill:name|-->`) when the drawing only repeats
-the text beside it. After changing a drawing or adding a marker:
-
-```bash
-python3 Scripts/design/inline-site-illustrations.py           # every page
-python3 Scripts/design/inline-site-illustrations.py --check   # fail if stale
-```
+Retired with Paper and Ink (21 Dec 2026): the pages show the product (real
+text, the Home demo and the "You said / Anása wrote" card) instead of drawings.
+The `<!--ill:...-->` markers were removed with them.
 
 ## Download badges and store links
 
@@ -106,6 +112,14 @@ python3 Scripts/design/inline-site-illustrations.py --check   # fail if stale
    Run the script and `--check`, then publish to the site repo.
 3. Publish `privacy.html` before submitting the app: App Store Connect and
    the paywall link `https://anasa.si/privacy.html`.
+   The Shield paragraph (21 Dec 2026) says the Mac app does not read what
+   is copied outside an AI chat while Shield holds no values, and that Mac
+   versions released before the page's effective date still read it. That
+   is true from the Mac build that has `ShieldClipboardReadPolicy`. So:
+   publish this wording only once that change is on the branch Mac releases
+   are built from (the site is published by hand, apart from the apps), set
+   both "Effective date" lines to the day it is published, and never
+   release a Mac build without that change after that day.
 4. `og:image` is `https://anasa.si/assets/img/og-image.png`; after
    publishing, check a share preview (iMessage, Slack or X).
 

@@ -2,7 +2,7 @@
 // Each part runs only when its elements are on the page:
 //   header hairline + mobile menu, fade-ins, the brand waves (canvases with
 //   data-wave), the Home demo (#demo), the mode switcher (#modes) and the
-//   one-off price in the visitor's currency ([data-price]).
+//   one-off prices in the visitor's currency ([data-price]).
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
@@ -253,8 +253,10 @@
   window.addEventListener('resize', loop);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
   reduce.addEventListener?.('change', () => { if (reduce.matches && setPaused) setPaused(true); loop(); });
-  // The one-off price (founder decision, 17 Dec 2026): 19.99 in the
-  // visitor's currency, as the App Store charges it. £ for the UK, € for
+  // The one-off prices (founder decisions, 17 and 20 Dec 2026): Pro is
+  // 19.99 in the visitor's currency, as the App Store charges it.
+  // [data-price] is Pro; a data-price that names an amount (data-price="N.NN",
+  // see build-site.py) shows that amount. £ for the UK, € for
   // the eurozone, $ otherwise. Guessed in the browser from the time zone,
   // then the region in navigator.languages: no network call, no IP lookup.
   // The HTML says $19.99, so the page reads right without JavaScript.
@@ -298,8 +300,9 @@
     }
     symbol = symbol || '$';
     prices.forEach((el) => {
+      const amount = /^\d+\.\d\d$/.test(el.getAttribute('data-price') || '') ? el.getAttribute('data-price') : AMOUNT;
       if (el.hasAttribute('data-currency')) el.textContent = symbol;
-      else el.textContent = symbol + AMOUNT;
+      else el.textContent = symbol + amount;
     });
   }
 })();
