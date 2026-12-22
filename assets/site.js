@@ -104,8 +104,11 @@
   const waves = [...document.querySelectorAll('canvas[data-wave]')];
   const resize = () => waves.forEach(fit);
   resize(); window.addEventListener('resize', resize);
-  let level = 0, listening = false, looping = false;
-  function loop() { if (!looping && waves.length) { looping = true; requestAnimationFrame(frame); } }
+  let level = 0, listening = false, looping = false, raf = 0;
+  function loop() { if (!looping && waves.length) { looping = true; raf = requestAnimationFrame(frame); } }
+  // Back from another app or tab: Safari may have dropped the waiting frame,
+  // so ask for a new one instead of trusting it.
+  function restart() { if (document.hidden) return; cancelAnimationFrame(raf); looping = false; loop(); }
   function frame(now) {
     looping = false;
     const t = now / 1000, accent = css('--accent');
@@ -113,11 +116,14 @@
     level += ((listening ? .25 + .75 * voice : 0) - level) * .2;
     for (const cv of waves) {
       const kind = cv.dataset.wave;
-      if (kind === 'voice') drawWave(cv, t, level, 2, accent);
+      // Reduce Motion: nothing travels sideways; the closing waves only
+      // rise and settle slowly where they are.
+      if (reduce.matches) drawWave(cv, 19.55, kind === 'voice' ? 0 : .5 + .3 * Math.sin(t * .8), kind === 'voice' ? 2 : 2.5, accent);
+      else if (kind === 'voice') drawWave(cv, t, level, 2, accent);
       else if (kind === 'hero') drawWave(cv, t * .3, .55 + .2 * Math.sin(t * .4), 3, accent);
       else drawWave(cv, t * .25, .5, 2.5, accent);
     }
-    if (!reduce.matches && !document.hidden) loop();
+    if (!document.hidden) loop();
   }
 
   // Home demo (founder, 21 Dec 2026): three private messages, Mom, Doctor
@@ -258,7 +264,8 @@
 
   loop();
   window.addEventListener('resize', loop);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) loop(); });
+  document.addEventListener('visibilitychange', restart);
+  window.addEventListener('pageshow', restart);
   reduce.addEventListener?.('change', () => { if (reduce.matches && setPaused) setPaused(true); loop(); });
   // The one-off prices (founder decisions, 17 and 20 Dec 2026): Pro is
   // 19.99 in the visitor's currency, as the App Store charges it.
