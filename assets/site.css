@@ -704,3 +704,7 @@ td small { display: block; margin-top: 4px; font-weight: 400; font-size: 0.8125r
 .big-facts p { font-size: 1.0625rem; }
 @media (min-width: 640px) { .facts.big-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .facts.big-facts li, .facts.big-facts li:nth-child(n) { padding: 32px 24px; border-top: 0; border-left: 1px solid var(--line); } .facts.big-facts li:first-child { padding-left: 0; border-left: 0; } .facts.big-facts li:last-child { padding-right: 0; } }
 .hero .eyebrow { text-wrap: balance; }
+/* Phones (founder, 22 Dec 2026): the line above the headline is only
+   "Privacy-first voice keyboard", and the "Your keyboard knows everything
+   about you" line is left out. */
+@media (max-width: 759px) { .hero .wide-only { display: none; } }
